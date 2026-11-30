@@ -18,6 +18,7 @@ struct Transform
 
 class Component;
 class ModelComponent;
+class material;
 
 class  Actor
 {
@@ -46,6 +47,14 @@ class  Actor
   bool
   setModelComponent(UPtr<ModelComponent> newComponent);
 
+  BOW_CORE_EXPORT
+  bool
+  setMaterialComponent(UPtr<Material> material);
+
+  BOW_CORE_EXPORT
+  bool
+  setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture);
+
   //template <typename Component_Type>
   //bool 
   //hasComponent() const {
@@ -66,5 +75,6 @@ class  Actor
   Vector<SPtr<Actor>> m_children;
   Actor* m_parent = nullptr; /// nullptr = child of scene graph.
   Transform m_transform;
+  Material m_material; /// material component
 };
-}
+}/// name space bowEngineSDK

@@ -1,6 +1,7 @@
 #pragma once 
 
 #include "bowCoreRequisites.h"
+#include "bowComponent.h"
 
 namespace bowEngineSDK
 {
@@ -15,7 +16,7 @@ enum E
 }
 class Texture2D;
 
-class  Material
+class Material : public Component
 {
 public:
   /**

@@ -319,26 +319,20 @@ int main() {
     return -1;
   }
 
-  ///pistolActor.hasComponent<Component>();
-  //Model3D pistolModelComponent;
-  //if (!pistolModelComponent.load("RawData/models/drakefire_pistol_low.obj")) {
-  //  BOW_LOG_ERROR("Failed to load model" << std::endl);
-  //  return -1;
-  //}
+  /// Set textures
+  SPtr<Texture2D> pistolNormal=
+    grapi.createTexture2DFromFile("RawData/Textures/base_normal.jpg");
 
-  //if (!pistolModelComponent.createBuffers()) {
-  //  BOW_LOG_ERROR("Failed to create buffers" << std::endl);
-  //  return -1;
-  //}
+  SPtr<Texture2D> pistolAlbedo=
+    grapi.createTexture2DFromFile("RawData/Textures/drakefire_pistol_low_a.jpg");
 
-  //pistolActor.model = pistolModelComponent;
+  SPtr<Texture2D> pistolSpecular=
+    grapi.createTexture2DFromFile("RawData/Textures/base_metallic.jpg");
 
+  pistolActor.setTexture(MATERIAL_TEXTURES::kNormal,pistolNormal);
+  pistolActor.setTexture(MATERIAL_TEXTURES::kAlbedo, pistolAlbedo);
+  pistolActor.setTexture(MATERIAL_TEXTURES::kSpecular, pistolSpecular);
 
-  //pistolActor.material.loadTexture({
-  // { MATERIAL_TEXTURES::kNormal,"RawData/Textures/base_normal.jpg" },
-  // { MATERIAL_TEXTURES::kAlbedo, "RawData/Textures/drakefire_pistol_low_a.jpg" },
-  // { MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
-  //                                  });
 
   //pistolActor.worldMatrix = Matrix4::IDENTITY;
 
@@ -459,8 +453,8 @@ int main() {
 
       grapi.drawIndexed(actor.model.getIndexCount(), 0);
     }
-    p_swapChain->present(1, 0);
    */ 
+    p_swapChain->present(1, 0);
   }
     GraphicsAPI::shutDown();
     return 0;
