@@ -300,13 +300,13 @@ int main() {
 
   Actor pistolActor;
 
-  SPtr<Model3D> rawpistolModelComponent;
+  SPtr<Model3D> rawpistolModelComponent = std::make_shared<Model3D>();
   if (!rawpistolModelComponent->load("RawData/models/drakefire_pistol_low.obj")) {
     BOW_LOG_ERROR("Failed to load model" << std::endl);
     return -1;
   }
 
-  UPtr<ModelComponent> pistolModelComponent;
+  UPtr<ModelComponent> pistolModelComponent = std::make_unique<ModelComponent>();
 
   if (!pistolModelComponent->setModel(rawpistolModelComponent)) {
     BOW_LOG_ERROR("Failed to set modelComponent" << std::endl);
@@ -314,7 +314,7 @@ int main() {
     GraphicsAPI::shutDown();
   }
 
-  if (pistolActor.setModelComponent(std::move(pistolModelComponent))) {
+  if (!pistolActor.setModelComponent(std::move(pistolModelComponent))) {
     BOW_LOG_ERROR("Failed to set actor model component" << std::endl);
     return -1;
   }

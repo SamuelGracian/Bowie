@@ -24,7 +24,7 @@ class BOW_CORE_EXPORT ModelComponent : public Component
   FORCEINLINE
   bool 
   setModel(const SPtr<Model3D>& _model3D) {
-    if (!_model3D->isValid()) {
+    if (!_model3D || !_model3D->isValid()) {
       BOW_LOG_ERROR("invalid model" << std::endl);
       return false;
     }
