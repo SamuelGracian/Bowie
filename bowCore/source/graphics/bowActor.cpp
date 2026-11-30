@@ -1,5 +1,10 @@
-
 #include "bowActor.h"
+
+#include <memory>
+#include <utility>
+
+#include "bowComponent.h"
+#include "bowModelComponent.h"
 
 namespace bowEngineSDK
 {
@@ -25,5 +30,13 @@ Actor::addChild(const SPtr<Actor>& child) {
   child->m_parent = this;
 }
 
-
+bool
+Actor::setModelComponent(UPtr<ModelComponent> newComponent) {
+  if (newComponent == nullptr) {
+    BOW_LOG_ERROR("Invalid pointer component" << std::endl);
+    return false;
+  }
+  m_components.push_back(std::move(newComponent));
+  return true;
+}
 }/// name space bowEngineSDK

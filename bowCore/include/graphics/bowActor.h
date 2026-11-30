@@ -1,7 +1,6 @@
 #pragma once 
 
 #include "bowCoreRequisites.h"
-#include "bowComponent.h"
 #include "bowMaterial.h"
 #include "bowMatrix.h"
 #include "bowModel.h"
@@ -17,6 +16,9 @@ struct Transform
   Matrix4 rotation;
 };
 
+class Component;
+class ModelComponent;
+
 class  Actor
 {
  public :
@@ -28,33 +30,35 @@ class  Actor
   BOW_CORE_EXPORT
   Actor() = default;
 
+  BOW_CORE_EXPORT
   Matrix4
   getTransformMatrix() const;
 
+  BOW_CORE_EXPORT
   Matrix4
   getWorldTransformAsMatrix() const;
 
+  BOW_CORE_EXPORT
   void
   addChild(const SPtr<Actor>& child);
 
-  template <typename T>
-  bool 
-  hasComponent() const {
-    static_assert(std::is_base_of_v<Component, T>);
+  BOW_CORE_EXPORT
+  bool
+  setModelComponent(UPtr<ModelComponent> newComponent);
 
-    if (m_components.empty()) {
-      return false;
-    }
-
-    for (const auto& Component : m_components) {
-      T* componenTypeCast = dynamic_pointer_cast<T>(Component.get());
-      if (componenTypeCast == T) {
-        return true;
-      }
-    }
-
-    return false;
-  }
+  //template <typename Component_Type>
+  //bool 
+  //hasComponent() const {
+  //  static_assert(std::is_base_of_v<Component, Component_Type>);
+  //  for (const auto& Component : m_components) {
+  //    Component_Type* componenTypeCast = 
+  //      dynamic_pointer_cast<Component_Type>(Component.get());
+  //    if (componenTypeCast != Component_Type) {
+  //      return true;
+  //    }
+  //  }
+  //  return false;
+  //}
 
  private:
   friend class Actor;

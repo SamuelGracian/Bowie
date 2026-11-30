@@ -9,13 +9,14 @@
 #include "assimp/postprocess.h"
 
 #include "bowComponent.h"
+#include "bowModelComponent.h"
 #include "bowActor.h"
 #include "bowGraphicsAPI.h"
 #include "bowRenderTargetView.h"
 #include "bowMaterial.h"
 #include "bowMath.h"
 #include "bowMatrix.h"
-//#include "bowModel.h"
+#include "bowModel.h"
 #include "bowVector4.h"
 #include "bowVector3.h"
 #include "bowSwapChain.h"
@@ -295,44 +296,60 @@ int main() {
 
 
   /// ASSIMP MODEL
-  //Vector<Actor> actors;
+  Vector<Actor> actors;
 
   Actor pistolActor;
 
-  pistolActor.hasComponent<Component>();
-  //Model3D pistolModel;
-  //if (!pistolModel.load("RawData/models/drakefire_pistol_low.obj")) {
+  SPtr<Model3D> rawpistolModelComponent;
+  if (!rawpistolModelComponent->load("RawData/models/drakefire_pistol_low.obj")) {
+    BOW_LOG_ERROR("Failed to load model" << std::endl);
+    return -1;
+  }
+
+  UPtr<ModelComponent> pistolModelComponent;
+
+  if (!pistolModelComponent->setModel(rawpistolModelComponent)) {
+    BOW_LOG_ERROR("Failed to set modelComponent" << std::endl);
+    return -1;
+    GraphicsAPI::shutDown();
+  }
+
+  if (pistolActor.setModelComponent(std::move(pistolModelComponent))) {
+    BOW_LOG_ERROR("Failed to set actor model component" << std::endl);
+    return -1;
+  }
+
+  ///pistolActor.hasComponent<Component>();
+  //Model3D pistolModelComponent;
+  //if (!pistolModelComponent.load("RawData/models/drakefire_pistol_low.obj")) {
   //  BOW_LOG_ERROR("Failed to load model" << std::endl);
   //  return -1;
   //}
 
-  //if (!pistolModel.createBuffers()) {
+  //if (!pistolModelComponent.createBuffers()) {
   //  BOW_LOG_ERROR("Failed to create buffers" << std::endl);
   //  return -1;
   //}
 
-  ////pistolActor.model = pistolModel;
+  //pistolActor.model = pistolModelComponent;
 
-  //std::cout << "Vertices" << pistolModel.getVertices().size()
-  //  << " , Indices" << pistolModel.getIndexCount()
-  //  << std::endl;
 
-  ////pistolActor.material.loadTexture({
-  //// { MATERIAL_TEXTURES::kNormal,"RawData/Textures/base_normal.jpg" },
-  //// { MATERIAL_TEXTURES::kAlbedo, "RawData/Textures/drakefire_pistol_low_a.jpg" },
-  //// { MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
-  ////                                  });
+  //pistolActor.material.loadTexture({
+  // { MATERIAL_TEXTURES::kNormal,"RawData/Textures/base_normal.jpg" },
+  // { MATERIAL_TEXTURES::kAlbedo, "RawData/Textures/drakefire_pistol_low_a.jpg" },
+  // { MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
+  //                                  });
 
-  ////pistolActor.worldMatrix = Matrix4::IDENTITY;
+  //pistolActor.worldMatrix = Matrix4::IDENTITY;
 
   //actors.push_back(pistolActor);
 
-  //AAB boundingBox = pistolModel.getBoundingBox(); /// Pistol's bounding box
+  //AAB boundingBox = pistolModelComponent.getBoundingBox(); /// Pistol's bounding box
   //Vector3 lookingAt = boundingBox.getCenter();
   //Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, boundingBox.getSize().z + 5);
   //Matrix4 view;
 
-  ///// rex model
+  // rex model
   //Actor rexActor;
 
   //rexActor.hasComponent <Vector3> ();
@@ -425,7 +442,7 @@ int main() {
     grapi.setTopology(TOPOLOGY_TYPE::kTriangleList);
 
 
-    /*for (const Actor& actor : actors) {
+   /* for (const Actor& actor : actors) {
       /// set material
       actor.material.setMaterial();
 
@@ -441,9 +458,9 @@ int main() {
       grapi.setIndexBuffer(actor.model.getIndexBuffer(), TEXTURE_FORMAT::kR16_UINT);
 
       grapi.drawIndexed(actor.model.getIndexCount(), 0);
-    }*/
+    }
     p_swapChain->present(1, 0);
-    
+   */ 
   }
     GraphicsAPI::shutDown();
     return 0;

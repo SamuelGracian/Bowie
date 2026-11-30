@@ -7,6 +7,7 @@ namespace bowEngineSDK
 class BOW_CORE_EXPORT Component
 {
  public:
-  Component() = default;
+
+  ~Component() = default;
 };
 }/// name space bowEngineSDK
