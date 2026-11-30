@@ -9,8 +9,18 @@ class BOW_CORE_EXPORT ModelComponent : public Component
 {
  public:
 
-  ModelComponent() = default;
+   /**
+   * @brief
+   *  Default constructor, sets the tag as a model component.
+   */
+   ModelComponent();
 
+   /**
+   * @brief
+   *  Sets the model member.
+   * @param _model3D: shared pointer to a model.
+   * @return true if the set of the model was correctly.
+   */
   FORCEINLINE
   bool 
   setModel(const SPtr<Model3D>& _model3D) {
@@ -22,12 +32,17 @@ class BOW_CORE_EXPORT ModelComponent : public Component
     return true;
   }
 
-  FORCEINLINE
-  SPtr<Model3D>
-  getModel() const {
-    return m_model;
-  }
+  /**
+  * @brief
+  *  Gets the 3D model.
+  * @param none.
+  * @return Shared ptr to the model.
+  */
 
+  SPtr<Model3D>
+  getModel() const;
+
+  static const COMPONENT_TAG::E kComponentTag;
 private:
   SPtr<Model3D> m_model;
 };

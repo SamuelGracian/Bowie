@@ -4,6 +4,14 @@
 
 namespace bowEngineSDK
 {
+
+const COMPONENT_TAG::E
+Material::kComponentTag = COMPONENT_TAG::Texture;
+ 
+Material::Material()
+  : Component(kComponentTag)
+{}
+
 void
 Material::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& texturePath) {
   for (const auto& texturePair : texturePath) {

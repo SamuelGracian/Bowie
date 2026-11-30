@@ -1,5 +1,7 @@
 #pragma once 
 
+#include <memory>
+
 #include "bowCoreRequisites.h"
 #include "bowMaterial.h"
 #include "bowMatrix.h"
@@ -55,19 +57,20 @@ class  Actor
   bool
   setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture);
 
-  //template <typename Component_Type>
-  //bool 
-  //hasComponent() const {
-  //  static_assert(std::is_base_of_v<Component, Component_Type>);
-  //  for (const auto& Component : m_components) {
-  //    Component_Type* componenTypeCast = 
-  //      dynamic_pointer_cast<Component_Type>(Component.get());
-  //    if (componenTypeCast != Component_Type) {
-  //      return true;
-  //    }
-  //  }
-  //  return false;
-  //}
+  template <typename Component_Type>
+  bool 
+  hasComponent() const {
+    static_assert(std::is_base_of_v<Component, Component_Type>,
+                  "Object needs to be a component");
+
+    for (const auto& component : m_components) {
+
+      if (component && component->getTag() == Component_Type::kComponentTag) {
+        return true;
+      }
+    }
+    return false;
+  }
 
  private:
   friend class Actor;

@@ -334,6 +334,10 @@ int main() {
   pistolActor.setTexture(MATERIAL_TEXTURES::kSpecular, pistolSpecular);
 
 
+  if (pistolActor.hasComponent<ModelComponent>()) {
+    BOW_LOG_ERROR("Actor has model Component" << std::endl);
+  }
+
   //pistolActor.worldMatrix = Matrix4::IDENTITY;
 
   //actors.push_back(pistolActor);

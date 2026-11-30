@@ -23,7 +23,7 @@ public:
   * @brief
   *  Default constructor.
   */
-  Material() = default;
+  Material() ;
 
   /**
   * @brief
@@ -70,5 +70,6 @@ public:
 
  private:
    Map<MATERIAL_TEXTURES::E, SPtr<Texture2D>> textures;
+   static const COMPONENT_TAG::E kComponentTag;
 };
 }

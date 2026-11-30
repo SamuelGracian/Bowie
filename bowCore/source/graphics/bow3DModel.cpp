@@ -39,7 +39,7 @@ Model3D::load(const String& fileName) {
     if (!mesh)
       continue;
 
-    const uint32_t vertexOffset = static_cast<uint32_t>(m_vertices.size());
+    //const uint32_t vertexOffset = static_cast<uint32_t>(m_vertices.size());
 
     for (unsigned int i = 0; i < mesh->mNumVertices; ++i) {
       ModelVertex vertex;
@@ -89,6 +89,7 @@ Model3D::load(const String& fileName) {
 
       m_vertices.push_back(vertex);
     }
+    const uint32_t vertexOffset = static_cast<uint32_t>(m_vertices.size());
 
     for (unsigned int i = 0; i < mesh->mNumFaces; ++i) {
       const aiFace& face = mesh->mFaces[i];
