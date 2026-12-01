@@ -8,20 +8,21 @@
 #include "assimp/scene.h"
 #include "assimp/postprocess.h"
 
-#include "bowComponent.h"
-#include "bowModelComponent.h"
 #include "bowActor.h"
+#include "bowBoundingBoxComponent.h"
+#include "bowComponent.h"
+#include "bowCube.h"
 #include "bowGraphicsAPI.h"
 #include "bowRenderTargetView.h"
 #include "bowMaterial.h"
 #include "bowMath.h"
 #include "bowMatrix.h"
 #include "bowModel.h"
+#include "bowModelComponent.h"
 #include "bowVector4.h"
 #include "bowVector3.h"
 #include "bowSwapChain.h"
 #include "bowWindow.h"
-#include "bowCube.h"
 
 #include "bowDynamicLibrary.h"
 
@@ -300,12 +301,19 @@ int main() {
 
   Actor pistolActor;
 
+  /*
+  *  3D MODEL
+  */
   SPtr<Model3D> rawpistolModelComponent = std::make_shared<Model3D>();
   if (!rawpistolModelComponent->load("RawData/models/drakefire_pistol_low.obj")) {
     BOW_LOG_ERROR("Failed to load model" << std::endl);
     return -1;
   }
 
+  /**
+  * MODEL COMPONENT
+  * Set the 3Dmodel inside the model component
+  */
   UPtr<ModelComponent> pistolModelComponent = std::make_unique<ModelComponent>();
 
   if (!pistolModelComponent->setModel(rawpistolModelComponent)) {
@@ -314,8 +322,25 @@ int main() {
     GraphicsAPI::shutDown();
   }
 
+  /**
+  * BOUNDING BOX
+  * create Bounding box
+  */
+  UPtr<BoundingBox> pistolBox = std::make_unique<BoundingBox>();
+  if (!pistolBox->CreateBoundingBox(pistolModelComponent->getModelVertex())) {
+    BOW_LOG_ERROR("Failed to create bounding box" << std::endl);
+    return -1;
+    GraphicsAPI::shutDown();
+  }
+
+
   if (!pistolActor.setModelComponent(std::move(pistolModelComponent))) {
     BOW_LOG_ERROR("Failed to set actor model component" << std::endl);
+    return -1;
+  }
+
+  if (!pistolActor.setBoundingBoxComp(std::move(pistolBox))) {
+    BOW_LOG_ERROR("Failed to set bounding box component" << std::endl);
     return -1;
   }
 
@@ -338,47 +363,15 @@ int main() {
     BOW_LOG_ERROR("Actor has model Component" << std::endl);
   }
 
+
   //pistolActor.worldMatrix = Matrix4::IDENTITY;
 
-  //actors.push_back(pistolActor);
+  //actors.push_back(pistolActor); /// Error on something on compiling
 
-  //AAB boundingBox = pistolModelComponent.getBoundingBox(); /// Pistol's bounding box
   //Vector3 lookingAt = boundingBox.getCenter();
   //Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, boundingBox.getSize().z + 5);
   //Matrix4 view;
 
-  // rex model
-  //Actor rexActor;
-
-  //rexActor.hasComponent <Vector3> ();
-  //Model3D rexModel;
-  //if (!rexModel.load("RawData/models/rex_norm.obj")) {
-  //  BOW_LOG_ERROR("Failed to load model" << std::endl);
-  //  return -1;
-  //}
-
-  //if (!rexModel.createBuffers()) {
-  //  BOW_LOG_ERROR("Failed to create buffers" << std::endl);
-  //  return -1;
-  //}
-
-  //rexActor.model = rexModel;
-
-  //SPtr<Texture2D> rexTexture = grapi.createTexture2DFromFile("RawData/textures/Rex_C.bmp");
-
-  //rexActor.material.setTexture(MATERIAL_TEXTURES::kNormal,
-  //                             defaultNormalTexture);
-
-  //rexActor.material.setTexture(MATERIAL_TEXTURES::kAlbedo,
-  //                             rexTexture);
-
-  //rexActor.material.setTexture(MATERIAL_TEXTURES::kSpecular,
-  //                             defaultSpecularTexture);
-
-  //rexActor.worldMatrix = 
-  //  Matrix4::IDENTITY * Matrix4::fromTranslationVector(Vector3(3.0f, 3.0f, 3.0f));
-
-  //actors.push_back(rexActor);
 
   /// RASTERIZER STATE
   SPtr<RasterizerState> p_rasterizer = nullptr;
@@ -402,10 +395,10 @@ int main() {
 
     //const float deltaTime = elapsed.count();
 
-    /*updateCameraInput(deltaTime,
-                      eye,
-                      lookingAt,
-                      Vector3::UP);*/
+    //updateCameraInput(deltaTime,
+    //                  eye,
+    //                  lookingAt,
+    //                  Vector3::UP);
 
     //view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
     //cameraData.View = view;

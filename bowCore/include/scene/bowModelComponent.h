@@ -1,5 +1,6 @@
 #pragma once 
 
+#include "bowSceneGenerals.h"
 #include "bowComponent.h"
 #include "bowModel.h"
 
@@ -38,9 +39,14 @@ class BOW_CORE_EXPORT ModelComponent : public Component
   * @param none.
   * @return Shared ptr to the model.
   */
-
   SPtr<Model3D>
   getModel() const;
+
+  FORCEINLINE
+  Vector<ModelVertex>
+  getModelVertex()const {
+    return m_model->getVertices();
+  }
 
   static const COMPONENT_TAG::E kComponentTag;
 private:

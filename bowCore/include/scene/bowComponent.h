@@ -1,17 +1,10 @@
 #pragma once 
 
 #include "bowCoreRequisites.h"
+#include "bowSceneGenerals.h"
 
 namespace bowEngineSDK
 {
-namespace COMPONENT_TAG
-{
-enum E
-{
-  Model = 0,
-  Texture = 1
-};
-} /// name space COMPONENT_TAG
 
 class BOW_CORE_EXPORT Component
 {

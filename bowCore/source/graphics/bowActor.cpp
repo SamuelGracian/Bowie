@@ -5,6 +5,7 @@
 
 #include "bowComponent.h"
 #include "bowModelComponent.h"
+#include "bowBoundingBoxComponent.h"
 
 namespace bowEngineSDK
 {
@@ -39,6 +40,7 @@ Actor::setModelComponent(UPtr<ModelComponent> newComponent) {
   m_components.push_back(std::move(newComponent));
   return true;
 }
+
 bool
 Actor::setMaterialComponent(UPtr<Material> _material)
 {
@@ -49,6 +51,7 @@ Actor::setMaterialComponent(UPtr<Material> _material)
   m_components.push_back(std::move(_material));
   return true;
 }
+
 bool Actor::setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture)
 {
   if (texture == nullptr){
@@ -58,4 +61,15 @@ bool Actor::setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture)
   m_material.setTexture(type,texture);
   return true;
 }
+
+bool 
+Actor::setBoundingBoxComp(UPtr<BoundingBox> box) {
+  if (box == nullptr) {
+    BOW_LOG_ERROR("Invalid box pointer" << std::endl);
+    return false;
+  }
+  m_components.push_back(std::move(box));
+  return true;
+}
+
 } /// name space bowEngineSDK

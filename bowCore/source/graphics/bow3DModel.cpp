@@ -106,7 +106,6 @@ Model3D::load(const String& fileName) {
     }
   }
 
-  calculateBoundingBox();
   return true;
 }
 
@@ -155,13 +154,5 @@ Model3D::getIndexBuffer() const {
   return m_indexBuffer;
 }
 
-void
-Model3D::calculateBoundingBox() {
-  for (const ModelVertex& vertex : m_vertices) {
-    m_boundingBox.growthByPoint({ vertex.position.x,
-                                  vertex.position.y,
-                                  vertex.position.z});
-  }
-}
 
 }

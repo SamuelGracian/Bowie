@@ -21,6 +21,7 @@ struct Transform
 class Component;
 class ModelComponent;
 class material;
+class BoundingBox;
 
 class  Actor
 {
@@ -56,6 +57,10 @@ class  Actor
   BOW_CORE_EXPORT
   bool
   setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture);
+
+  BOW_CORE_EXPORT
+  bool
+  setBoundingBoxComp(UPtr<BoundingBox> box);
 
   template <typename Component_Type>
   bool 

@@ -10,21 +10,13 @@
 #pragma once 
 
 #include "bowCoreRequisites.h"
+#include "bowSceneGenerals.h"
 #include "bowCube.h"
 #include "bowVector2.h"
 #include "bowVector4.h"
 
 namespace bowEngineSDK
 {
-
-struct ModelVertex
-{
-  Vector4 position;
-  Vector4 normals;
-  Vector4 tangents;
-  Vector4 binormals;
-  Vector2 texture;
-};
 
 class IndexBuffer;
 class VertexBuffer;
@@ -36,9 +28,9 @@ class Model3D
   //* @brief 
   //*  Default constructor, sets everything as 0 or nullptr.
   //*/
-   Model3D() : m_boundingBox(AAB(Vector3::ZERO, Vector3::ZERO)) {};
+   Model3D() = default;
 
-  ///**
+  //**
   //* @brief
   //*  Default destructor
   //*/
@@ -80,20 +72,7 @@ class Model3D
   SPtr<IndexBuffer>
   getIndexBuffer()const;
 
-  NODISCARD
-  BOW_CORE_EXPORT
-  FORCEINLINE
-  AAB
-  getBoundingBox()const {
-    return m_boundingBox;
-  }
-
  private:
-  void
-  calculateBoundingBox();
-
- private:
-   AAB m_boundingBox;
    Vector<ModelVertex> m_vertices;
    Vector<uint16> m_indices;
    SPtr<VertexBuffer> m_vertexBuffer;
