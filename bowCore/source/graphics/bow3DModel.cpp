@@ -125,6 +125,7 @@ Model3D::getVertices() const {
   return m_vertices;
 }
 
+
 bool
 Model3D::createBuffers() {
   if (!isValid()) {

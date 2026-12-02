@@ -1,5 +1,7 @@
 #pragma once
+#include "bowMatrix.h"
 #include "bowVector4.h"
+#include "bowVector3.h"
 #include "bowVector2.h"
 
 namespace  bowEngineSDK
@@ -10,7 +12,8 @@ enum E
 {
   Model = 0,
   Texture = 1,
-  BoundingBox = 2
+  BoundingBox = 2,
+  Transform = 3
 };
 } /// name space COMPONENT_TAG
 
@@ -22,4 +25,5 @@ struct ModelVertex
   Vector4 binormals;
   Vector2 texture;
 };
+
 }

@@ -6,21 +6,16 @@
 #include "bowMaterial.h"
 #include "bowMatrix.h"
 #include "bowModel.h"
+#include "bowSceneGenerals.h"
 #include "bowVector3.h"
+#include "bowTransformComponent.h"
 
 namespace bowEngineSDK
 {
 
-struct Transform
-{
-  Vector3 position;
-  Vector3 scale;
-  Matrix4 rotation;
-};
-
 class Component;
 class ModelComponent;
-class material;
+class Material;
 class BoundingBox;
 
 class  Actor
@@ -34,26 +29,61 @@ class  Actor
   BOW_CORE_EXPORT
   Actor() = default;
 
+  /**
+  * @brief
+  *  gets the transform matrix from the actor.
+  * @param none
+  * @return Matrix4.
+  */
   BOW_CORE_EXPORT
   Matrix4
   getTransformMatrix() const;
+
 
   BOW_CORE_EXPORT
   Matrix4
   getWorldTransformAsMatrix() const;
 
+  /**
+  * @brief
+  * Adds a child to the actor
+  * @param: child, shared pointer to another actor to be the child.
+  * @return: none 
+  */
   BOW_CORE_EXPORT
   void
   addChild(const SPtr<Actor>& child);
 
+  /*
+  * @brief
+  *  Adds a model component to the Components vector.
+  * @param: newComponent: unique ptr to a model component
+  * @return: bool returns true if the set was made correctly.
+  */
   BOW_CORE_EXPORT
   bool
   setModelComponent(UPtr<ModelComponent> newComponent);
 
+  /**
+  * @brief
+  *  Sets the material member.
+  * @param _material: actors material.
+  * @return: returns true if the material was set correctly.
+  */
+  BOW_CORE_EXPORT
+  bool
+  setMaterial(Material& _material);
+
+  /*
+  * Adds a material component to the vector.
+  */
   BOW_CORE_EXPORT
   bool
   setMaterialComponent(UPtr<Material> material);
 
+  /*
+  * Sets the textures of the material
+  */
   BOW_CORE_EXPORT
   bool
   setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture);
@@ -61,6 +91,18 @@ class  Actor
   BOW_CORE_EXPORT
   bool
   setBoundingBoxComp(UPtr<BoundingBox> box);
+
+  BOW_CORE_EXPORT
+  ModelComponent*
+  getModelComponent() const;
+
+  BOW_CORE_EXPORT
+  const Material&
+  getMaterial()const;
+
+  BOW_CORE_EXPORT
+  void
+  setTransform();
 
   template <typename Component_Type>
   bool 

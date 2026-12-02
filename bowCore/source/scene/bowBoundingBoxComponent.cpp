@@ -40,4 +40,9 @@ BoundingBox::getCenter()const {
   return m_boundingBox.getCenter();
 }
 
+Vector3
+BoundingBox::getSize()const {
+  return m_boundingBox.getSize();
+}
+
 }/// name space bowEngineSDK

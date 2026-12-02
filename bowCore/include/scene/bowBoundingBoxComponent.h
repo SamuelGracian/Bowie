@@ -26,6 +26,10 @@ class BOW_CORE_EXPORT BoundingBox : public Component
   Vector3
   getCenter() const;
 
+  FORCEINLINE
+  Vector3
+  getSize() const;
+
 private:
   bool
   setBoxIndices(const Vector<ModelVertex>& vertices);

@@ -11,10 +11,11 @@ namespace bowEngineSDK
 {
 Matrix4
 Actor::getTransformMatrix() const {
-  return Matrix4::IDENTITY *
-    Matrix4::fromScaleVector(m_transform.scale) *
-    //Matrix4::fromRotationMatrix(m_transform.rotation) *
-    Matrix4::fromTranslationVector(m_transform.position);
+  //return Matrix4::IDENTITY *
+  //  Matrix4::fromScaleVector(m_transform.scale) *
+  //  m_transform.rotation *
+  //  Matrix4::fromTranslationVector(m_transform.position);
+  return Matrix4::IDENTITY;
 }
 
 Matrix4
@@ -42,6 +43,19 @@ Actor::setModelComponent(UPtr<ModelComponent> newComponent) {
 }
 
 bool
+Actor::setMaterial(Material& _material) {
+  if (!_material.isValid()) {
+    BOW_LOG_ERROR("Null material" << std::endl);
+    return false;
+  }
+  m_material = _material;
+  
+  UPtr<Material> uptrMaterial = std::make_unique<Material>(_material);
+
+  return true;
+}
+
+bool
 Actor::setMaterialComponent(UPtr<Material> _material)
 {
   if (_material == nullptr){
@@ -52,7 +66,8 @@ Actor::setMaterialComponent(UPtr<Material> _material)
   return true;
 }
 
-bool Actor::setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture)
+bool 
+Actor::setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture)
 {
   if (texture == nullptr){
     BOW_LOG_ERROR("invalid texture" << std::endl);
@@ -60,6 +75,26 @@ bool Actor::setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture)
   }
   m_material.setTexture(type,texture);
   return true;
+}
+
+ModelComponent*
+Actor::getModelComponent() const {
+  for (auto const& component : m_components) {
+    if (component && component->getTag() == ModelComponent::kComponentTag) {
+      return static_cast<ModelComponent*>(component.get());
+    }
+  }
+  return nullptr;
+}
+
+const Material&
+Actor::getMaterial()const {
+  return m_material;
+}
+
+void
+Actor::setTransform() {
+  m_transform = Transform();
 }
 
 bool 

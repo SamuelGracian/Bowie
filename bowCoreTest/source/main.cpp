@@ -297,9 +297,10 @@ int main() {
 
 
   /// ASSIMP MODEL
-  Vector<Actor> actors;
+  Vector<SPtr<Actor>> actors;
 
-  Actor pistolActor;
+  SPtr<Actor> pistolActor = makeShared<Actor>();
+
 
   /*
   *  3D MODEL
@@ -321,7 +322,12 @@ int main() {
     return -1;
     GraphicsAPI::shutDown();
   }
-
+  
+  if (!rawpistolModelComponent->createBuffers()) {
+    BOW_LOG_ERROR("Failed to create buffers" << std::endl);
+    return -1;
+   GraphicsAPI::shutDown();
+  }
   /**
   * BOUNDING BOX
   * create Bounding box
@@ -333,13 +339,16 @@ int main() {
     GraphicsAPI::shutDown();
   }
 
+  Vector3 lookingAt = pistolBox->getCenter();
+  Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBox->getSize().z + 5);
+  Matrix4 view;
 
-  if (!pistolActor.setModelComponent(std::move(pistolModelComponent))) {
+  if (!pistolActor->setModelComponent(std::move(pistolModelComponent))) {
     BOW_LOG_ERROR("Failed to set actor model component" << std::endl);
     return -1;
   }
 
-  if (!pistolActor.setBoundingBoxComp(std::move(pistolBox))) {
+  if (!pistolActor->setBoundingBoxComp(std::move(pistolBox))) {
     BOW_LOG_ERROR("Failed to set bounding box component" << std::endl);
     return -1;
   }
@@ -354,24 +363,17 @@ int main() {
   SPtr<Texture2D> pistolSpecular=
     grapi.createTexture2DFromFile("RawData/Textures/base_metallic.jpg");
 
-  pistolActor.setTexture(MATERIAL_TEXTURES::kNormal,pistolNormal);
-  pistolActor.setTexture(MATERIAL_TEXTURES::kAlbedo, pistolAlbedo);
-  pistolActor.setTexture(MATERIAL_TEXTURES::kSpecular, pistolSpecular);
+  pistolActor->setTexture(MATERIAL_TEXTURES::kNormal,pistolNormal);
+  pistolActor->setTexture(MATERIAL_TEXTURES::kAlbedo, pistolAlbedo);
+  pistolActor->setTexture(MATERIAL_TEXTURES::kSpecular, pistolSpecular);
 
 
-  if (pistolActor.hasComponent<ModelComponent>()) {
-    BOW_LOG_ERROR("Actor has model Component" << std::endl);
+  if (!pistolActor->hasComponent<ModelComponent>()) {
+    BOW_LOG_ERROR("Actor has no model Component" << std::endl);
+    return -1;
   }
 
-
-  //pistolActor.worldMatrix = Matrix4::IDENTITY;
-
-  //actors.push_back(pistolActor); /// Error on something on compiling
-
-  //Vector3 lookingAt = boundingBox.getCenter();
-  //Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, boundingBox.getSize().z + 5);
-  //Matrix4 view;
-
+  actors.push_back(pistolActor);
 
   /// RASTERIZER STATE
   SPtr<RasterizerState> p_rasterizer = nullptr;
@@ -393,16 +395,16 @@ int main() {
     std::chrono::duration<float> elapsed = now - pre;
     pre = now;
 
-    //const float deltaTime = elapsed.count();
+    const float deltaTime = elapsed.count();
 
-    //updateCameraInput(deltaTime,
-    //                  eye,
-    //                  lookingAt,
-    //                  Vector3::UP);
+    updateCameraInput(deltaTime,
+                      eye,
+                      lookingAt,
+                      Vector3::UP);
 
-    //view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
-    //cameraData.View = view;
-    //cameraData.cameraPosition = eye;
+    view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
+    cameraData.View = view;
+    cameraData.cameraPosition = eye;
 
     grapi.updateConstBuffer(
       p_constBufferCamera,
@@ -433,24 +435,41 @@ int main() {
     grapi.setTopology(TOPOLOGY_TYPE::kTriangleList);
 
 
-   /* for (const Actor& actor : actors) {
-      /// set material
-      actor.material.setMaterial();
+    for (const SPtr<Actor>& actor : actors) {
+      if (!actor) {
+        continue;
+      }
+      ModelComponent* modelComponent = actor->getModelComponent();
 
-      /// actor transform
-      cameraData.worldMatrix = actor.worldMatrix;
+      if (!modelComponent) {
+        continue;
+      }
+
+      SPtr<Model3D> model = modelComponent->getModel();
+
+      if (!model || !model->getVertexBuffer() || !model->getIndexBuffer()) {
+        continue;
+      }
+
+      cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
+
       grapi.updateConstBuffer(p_constBufferCamera,
                               sizeof(GeneralConstBuffer),
                               &cameraData);
+
       grapi.setConstBuffer(p_constBufferCamera, 0);
 
-      /// set model buffers
-      grapi.setVertexBuffer(actor.model.getVertexBuffer(), sizeof(ModelVertex), 0);
-      grapi.setIndexBuffer(actor.model.getIndexBuffer(), TEXTURE_FORMAT::kR16_UINT);
+      /// model buffers
+      grapi.setVertexBuffer(model->getVertexBuffer(),
+                            sizeof(ModelVertex),
+                            0);
 
-      grapi.drawIndexed(actor.model.getIndexCount(), 0);
+      grapi.setIndexBuffer(model->getIndexBuffer(),
+                           TEXTURE_FORMAT::kR16_UINT);
+
+      grapi.drawIndexed(model->getIndexCount(),0);
     }
-   */ 
+    
     p_swapChain->present(1, 0);
   }
     GraphicsAPI::shutDown();

@@ -23,7 +23,7 @@ public:
   * @brief
   *  Default constructor.
   */
-  Material() ;
+  Material();
 
   /**
   * @brief
