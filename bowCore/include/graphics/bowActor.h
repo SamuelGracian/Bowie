@@ -7,8 +7,8 @@
 #include "bowMatrix.h"
 #include "bowModel.h"
 #include "bowSceneGenerals.h"
-#include "bowVector3.h"
 #include "bowTransformComponent.h"
+#include "bowVector3.h"
 
 namespace bowEngineSDK
 {

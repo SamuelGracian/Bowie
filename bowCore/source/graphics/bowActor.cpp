@@ -6,16 +6,16 @@
 #include "bowComponent.h"
 #include "bowModelComponent.h"
 #include "bowBoundingBoxComponent.h"
+#include "bowTransformComponent.h"
 
 namespace bowEngineSDK
 {
 Matrix4
 Actor::getTransformMatrix() const {
-  //return Matrix4::IDENTITY *
-  //  Matrix4::fromScaleVector(m_transform.scale) *
-  //  m_transform.rotation *
-  //  Matrix4::fromTranslationVector(m_transform.position);
-  return Matrix4::IDENTITY;
+  return Matrix4::IDENTITY *
+    Matrix4::fromScaleVector(m_transform.getScale()) *
+    m_transform.getRotation() *
+    Matrix4::fromTranslationVector(m_transform.getPosition());
 }
 
 Matrix4
