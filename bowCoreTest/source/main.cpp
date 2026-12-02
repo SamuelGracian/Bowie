@@ -19,9 +19,10 @@
 #include "bowMatrix.h"
 #include "bowModel.h"
 #include "bowModelComponent.h"
+#include "bowSwapChain.h"
+#include "bowTransformComponent.h"
 #include "bowVector4.h"
 #include "bowVector3.h"
-#include "bowSwapChain.h"
 #include "bowWindow.h"
 
 #include "bowDynamicLibrary.h"
@@ -328,6 +329,7 @@ int main() {
     return -1;
    GraphicsAPI::shutDown();
   }
+
   /**
   * BOUNDING BOX
   * create Bounding box
@@ -402,6 +404,14 @@ int main() {
                       lookingAt,
                       Vector3::UP);
 
+    Matrix4 modelWorld = Matrix4::IDENTITY;
+
+    Matrix4 translationMatrix =
+      Matrix4::fromTranslationVector({ 75.f,75.f,75.f });
+
+    modelWorld *= translationMatrix;
+    cameraData.worldMatrix = modelWorld;
+
     view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
     cameraData.View = view;
     cameraData.cameraPosition = eye;
@@ -451,7 +461,7 @@ int main() {
         continue;
       }
 
-      cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
+      //cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
 
       grapi.updateConstBuffer(p_constBufferCamera,
                               sizeof(GeneralConstBuffer),

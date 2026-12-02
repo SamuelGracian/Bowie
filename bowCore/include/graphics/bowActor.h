@@ -102,7 +102,7 @@ class  Actor
 
   BOW_CORE_EXPORT
   void
-  setTransform();
+  setTransform(Vector3& position, Vector3& scale);
 
   template <typename Component_Type>
   bool 
