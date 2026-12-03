@@ -45,4 +45,9 @@ BoundingBox::getSize()const {
   return m_boundingBox.getSize();
 }
 
+COMPONENT_TAG::E
+BoundingBox::getTag()const {
+  return m_tag;
+}
+
 }/// name space bowEngineSDK

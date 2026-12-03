@@ -68,6 +68,10 @@ public:
   bool
   isValid() const;
 
+  virtual
+  COMPONENT_TAG::E
+  getTag()const override;
+
  private:
    Map<MATERIAL_TEXTURES::E, SPtr<Texture2D>> textures;
    static const COMPONENT_TAG::E kComponentTag;

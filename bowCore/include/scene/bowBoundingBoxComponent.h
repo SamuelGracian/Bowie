@@ -30,6 +30,10 @@ class BOW_CORE_EXPORT BoundingBox : public Component
   Vector3
   getSize() const;
 
+  virtual
+  COMPONENT_TAG::E
+  getTag()const override;
+
 private:
   bool
   setBoxIndices(const Vector<ModelVertex>& vertices);

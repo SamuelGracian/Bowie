@@ -461,7 +461,7 @@ int main() {
         continue;
       }
 
-      //cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
+      cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
 
       grapi.updateConstBuffer(p_constBufferCamera,
                               sizeof(GeneralConstBuffer),

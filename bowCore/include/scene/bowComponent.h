@@ -18,11 +18,10 @@ class BOW_CORE_EXPORT Component
 
   ~Component() = default;
 
-  FORCEINLINE
-  int
-  getTag()const {
-    return m_tag;
-  }
+ 
+  virtual
+  COMPONENT_TAG::E
+  getTag()const = 0;
 
 protected:
   COMPONENT_TAG::E m_tag;

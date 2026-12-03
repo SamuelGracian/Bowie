@@ -32,7 +32,9 @@ public:
   Matrix4
   getRotation()const;
 
-
+  virtual
+  COMPONENT_TAG::E
+  getTag()const override;
 
 private:
   static const COMPONENT_TAG::E kComponentTag;

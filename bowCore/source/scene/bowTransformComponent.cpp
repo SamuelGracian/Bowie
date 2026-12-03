@@ -48,4 +48,9 @@ Transform::getRotation()const {
   return m_rotation;
 }
 
+COMPONENT_TAG::E
+Transform::getTag() const {
+  return m_tag;
+}
+
 }/// name space bowEngineSDK

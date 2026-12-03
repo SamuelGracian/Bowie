@@ -10,7 +10,7 @@ ModelComponent::ModelComponent()
 {}
 
 SPtr<Model3D>
-bowEngineSDK::ModelComponent::getModel() const {
+ModelComponent::getModel() const {
   return m_model;
 }
 }/// name space bowEngineSDK
