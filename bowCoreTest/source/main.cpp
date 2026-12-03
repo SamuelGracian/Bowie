@@ -335,14 +335,10 @@ int main() {
   * create Bounding box
   */
   UPtr<BoundingBox> pistolBox = std::make_unique<BoundingBox>();
-  if (!pistolBox->CreateBoundingBox(pistolModelComponent->getModelVertex())) {
-    BOW_LOG_ERROR("Failed to create bounding box" << std::endl);
-    return -1;
-    GraphicsAPI::shutDown();
-  }
+  pistolBox->resizeFromVertices(pistolModelComponent->getModelVertex());
 
   Vector3 lookingAt = pistolBox->getCenter();
-  Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBox->getSize().z + 5);
+  Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBox->getSize().z + 6.0f);
   Matrix4 view;
 
   if (!pistolActor->setModelComponent(std::move(pistolModelComponent))) {
@@ -375,6 +371,7 @@ int main() {
     return -1;
   }
 
+
   actors.push_back(pistolActor);
 
   /// RASTERIZER STATE
@@ -404,22 +401,15 @@ int main() {
                       lookingAt,
                       Vector3::UP);
 
-    Matrix4 modelWorld = Matrix4::IDENTITY;
-
-    Matrix4 translationMatrix =
-      Matrix4::fromTranslationVector({ 75.f,75.f,75.f });
-
-    modelWorld *= translationMatrix;
-    cameraData.worldMatrix = modelWorld;
 
     view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
     cameraData.View = view;
     cameraData.cameraPosition = eye;
 
-    grapi.updateConstBuffer(
-      p_constBufferCamera,
-      sizeof(GeneralConstBuffer),
-      &cameraData);
+    //grapi.updateConstBuffer(
+    //  p_constBufferCamera,
+    //  sizeof(GeneralConstBuffer),
+    //  &cameraData);
 
     grapi.setRenderTargetViews(gRenderTVS,
                                p_depthSV);

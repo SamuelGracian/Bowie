@@ -6,14 +6,10 @@ namespace bowEngineSDK
 {
 
 const COMPONENT_TAG::E
-Material::kComponentTag = COMPONENT_TAG::Texture;
- 
-Material::Material()
-  : Component(kComponentTag)
-{}
+MaterialComponent::kComponentTag = COMPONENT_TAG::Texture;
 
 void
-Material::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& texturePath) {
+MaterialComponent::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& texturePath) {
   for (const auto& texturePair : texturePath) {
     SPtr<Texture2D> texture =
       GraphicsAPI::instance().createTexture2DFromFile(texturePair.second);
@@ -27,7 +23,7 @@ Material::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& texturePath) {
 }
 
 void
-Material::setMaterial() const {
+MaterialComponent::setMaterial() const {
   GraphicsAPI& grapi = GraphicsAPI::instance();
   for (const auto& texturePair : textures) {
     if (!texturePair.second) {
@@ -40,12 +36,17 @@ Material::setMaterial() const {
 }
 
 bool
-Material::isValid()const {
+MaterialComponent::isValid()const {
   if (textures.empty()) {
     BOW_LOG_ERROR("Empty textures map" << std::endl);
     return false;
   }
   return true;
+}
+
+COMPONENT_TAG::E
+MaterialComponent::getTag() const {
+  return kComponentTag;
 }
 
 

@@ -15,7 +15,7 @@ namespace bowEngineSDK
 
 class Component;
 class ModelComponent;
-class Material;
+class MaterialComponent;
 class BoundingBox;
 
 class  Actor
@@ -72,14 +72,14 @@ class  Actor
   */
   BOW_CORE_EXPORT
   bool
-  setMaterial(Material& _material);
+  setMaterial(MaterialComponent& _material);
 
   /*
   * Adds a material component to the vector.
   */
   BOW_CORE_EXPORT
   bool
-  setMaterialComponent(UPtr<Material> material);
+  setMaterialComponent(UPtr<MaterialComponent> material);
 
   /*
   * Sets the textures of the material
@@ -97,22 +97,22 @@ class  Actor
   getModelComponent() const;
 
   BOW_CORE_EXPORT
-  const Material&
+  const MaterialComponent&
   getMaterial()const;
 
   BOW_CORE_EXPORT
   void
   setTransform(Vector3& position, Vector3& scale);
 
-  template <typename Component_Type>
+  template <typename ComponentType>
   bool 
   hasComponent() const {
-    static_assert(std::is_base_of_v<Component, Component_Type>,
+    static_assert(std::is_base_of_v<Component, ComponentType>,
                   "Object needs to be a component");
 
     for (const auto& component : m_components) {
 
-      if (component && component->getTag() == Component_Type::kComponentTag) {
+      if (component && component->getTag() == ComponentType::componentTag()) {
         return true;
       }
     }
@@ -124,7 +124,7 @@ class  Actor
   Vector<UPtr<Component>> m_components;
   Vector<SPtr<Actor>> m_children;
   Actor* m_parent = nullptr; /// nullptr = child of scene graph.
-  Transform m_transform;
-  Material m_material; /// material component
+  TransformComponent m_transform;
+  MaterialComponent m_material; /// material component
 };
 }/// name space bowEngineSDK

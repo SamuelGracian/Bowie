@@ -43,20 +43,20 @@ Actor::setModelComponent(UPtr<ModelComponent> newComponent) {
 }
 
 bool
-Actor::setMaterial(Material& _material) {
+Actor::setMaterial(MaterialComponent& _material) {
   if (!_material.isValid()) {
     BOW_LOG_ERROR("Null material" << std::endl);
     return false;
   }
   m_material = _material;
   
-  UPtr<Material> uptrMaterial = std::make_unique<Material>(_material);
+  UPtr<MaterialComponent> uptrMaterial = std::make_unique<MaterialComponent>(_material);
 
   return true;
 }
 
 bool
-Actor::setMaterialComponent(UPtr<Material> _material)
+Actor::setMaterialComponent(UPtr<MaterialComponent> _material)
 {
   if (_material == nullptr){
     BOW_LOG_ERROR("Invalid material" <<std::endl);
@@ -80,21 +80,21 @@ Actor::setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture)
 ModelComponent*
 Actor::getModelComponent() const {
   for (auto const& component : m_components) {
-    if (component && component->getTag() == ModelComponent::kComponentTag) {
+    if (component && component->getTag() == ModelComponent::componentTag()) {
       return static_cast<ModelComponent*>(component.get());
     }
   }
   return nullptr;
 }
 
-const Material&
+const MaterialComponent&
 Actor::getMaterial()const {
   return m_material;
 }
 
 void
 Actor::setTransform(Vector3& position, Vector3& scale) {
-  m_transform = Transform(position,scale);
+  m_transform = TransformComponent(position,scale);
 }
 
 bool 

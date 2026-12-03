@@ -90,7 +90,7 @@ public:
 
   /**
   * @brief
-  *  Transform a 3D position represented as a vector3
+  *  TransformComponent a 3D position represented as a vector3
      and transform it to a vector4.
      To make the conversion this function reads the translation from the last row.
   * @param vector: vector to transform.
@@ -102,7 +102,7 @@ public:
 
   /**
   * @brief
-  *  Transform a vector3, ignoring the translation from the matrix. 
+  *  TransformComponent a vector3, ignoring the translation from the matrix. 
   * @param vector: vector to be used to apply the transformation.
   * @return 
   *  Returns a transformed vector4 without the translation from the matrix.

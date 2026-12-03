@@ -16,14 +16,14 @@ enum E
 }
 class Texture2D;
 
-class Material : public Component
+class MaterialComponent : public Component
 {
 public:
   /**
   * @brief
   *  Default constructor.
   */
-  Material();
+  MaterialComponent() = default;
 
   /**
   * @brief
@@ -68,9 +68,9 @@ public:
   bool
   isValid() const;
 
-  virtual
+  BOW_CORE_EXPORT
   COMPONENT_TAG::E
-  getTag()const override;
+  getTag() const override;
 
  private:
    Map<MATERIAL_TEXTURES::E, SPtr<Texture2D>> textures;

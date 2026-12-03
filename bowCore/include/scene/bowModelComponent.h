@@ -48,7 +48,8 @@ class BOW_CORE_EXPORT ModelComponent : public Component
     return m_model->getVertices();
   }
 
-  static const COMPONENT_TAG::E kComponentTag;
+  BOW_COMPONENT_TAG(COMPONENT_TAG::Model);
+
 private:
   SPtr<Model3D> m_model;
 };

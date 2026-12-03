@@ -12,36 +12,32 @@ class BOW_CORE_EXPORT BoundingBox : public Component
 {
  public:
   BoundingBox();
-
-  NODISCARD
-  bool
-  CreateBoundingBox(const Vector<ModelVertex>& vertices);
+ 
+  void
+  resizeFromVertices(const Vector<ModelVertex>& vertices);
 
   FORCEINLINE
-  AAB
+  const AAB&
   getBox() const {
-  return m_boundingBox;
+    return m_boundingBox;
   }
 
+  FORCEINLINE
   Vector3
-  getCenter() const;
+  getCenter() const {
+    return m_boundingBox.getCenter();
+  }
 
   FORCEINLINE
   Vector3
-  getSize() const;
+  getSize() const {
+    return m_boundingBox.getSize();
+  }
 
-  virtual
-  COMPONENT_TAG::E
-  getTag()const override;
-
-private:
-  bool
-  setBoxIndices(const Vector<ModelVertex>& vertices);
+  BOW_COMPONENT_TAG(COMPONENT_TAG::BoundingBox);
 
  protected:
-   static const COMPONENT_TAG::E kcomponentTag;
-   AAB m_boundingBox;
-   Vector<ModelVertex> m_vertices;
+  AAB m_boundingBox;
 };
 
 }/// name space bowEngineSDK
