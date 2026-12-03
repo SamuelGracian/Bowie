@@ -7,13 +7,13 @@ namespace bowEngineSDK
 class Vector3;
 class Matrix4;
 
-class BOW_CORE_EXPORT TransformComponent : public Component
+class BOW_CORE_EXPORT Transform 
 {
 public:
 
-  TransformComponent();
+  Transform();
 
-  TransformComponent(Vector3& position, Vector3& scale);
+  Transform(Vector3& position, Vector3& scale);
 
   FORCEINLINE
   Vector3
@@ -41,7 +41,6 @@ public:
     return m_rotation;
   }
 
-  BOW_COMPONENT_TAG(COMPONENT_TAG::Transform);
 
 private:
 

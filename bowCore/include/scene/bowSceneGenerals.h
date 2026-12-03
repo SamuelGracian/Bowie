@@ -13,7 +13,6 @@ enum E
   Model = 0,
   Texture = 1,
   BoundingBox = 2,
-  Transform = 3
 };
 } /// name space COMPONENT_TAG
 

@@ -94,7 +94,7 @@ Actor::getMaterial()const {
 
 void
 Actor::setTransform(Vector3& position, Vector3& scale) {
-  m_transform = TransformComponent(position,scale);
+  m_transform = Transform(position,scale);
 }
 
 bool 

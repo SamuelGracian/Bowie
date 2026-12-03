@@ -19,6 +19,8 @@
 #include "bowMatrix.h"
 #include "bowModel.h"
 #include "bowModelComponent.h"
+#include "bowScene.h"
+#include "bowSceneManager.h"
 #include "bowSwapChain.h"
 #include "bowTransformComponent.h"
 #include "bowVector4.h"
@@ -283,7 +285,7 @@ int main() {
     return -1;
   }
 
-  /// TEXTURES
+  /// DEFAULT TEXTURES
   SPtr<Texture2D>defaultNormalTexture = grapi.createTexture2DWithImageData(neutralNormal,
                                                                            1,
                                                                            1);
@@ -296,6 +298,14 @@ int main() {
                                                                            1,
                                                                            1);
 
+  /// SCENE
+
+  auto activeScene = SceneManager::instance().getActiveScene();
+
+  if (!activeScene){
+    BOW_LOG_ERROR("Failed to set active Scene" << std::endl);
+    return -1;
+  }
 
   /// ASSIMP MODEL
   Vector<SPtr<Actor>> actors;

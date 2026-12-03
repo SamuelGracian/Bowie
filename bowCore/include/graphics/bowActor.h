@@ -1,7 +1,5 @@
 #pragma once 
 
-#include <memory>
-
 #include "bowCoreRequisites.h"
 #include "bowMaterial.h"
 #include "bowMatrix.h"
@@ -104,6 +102,11 @@ class  Actor
   void
   setTransform(Vector3& position, Vector3& scale);
 
+  const Vector<SPtr<Actor>>
+  getChildren() const {
+    return m_children;
+  }
+
   template <typename ComponentType>
   bool 
   hasComponent() const {
@@ -124,7 +127,7 @@ class  Actor
   Vector<UPtr<Component>> m_components;
   Vector<SPtr<Actor>> m_children;
   Actor* m_parent = nullptr; /// nullptr = child of scene graph.
-  TransformComponent m_transform;
+  Transform m_transform;
   MaterialComponent m_material; /// material component
 };
 }/// name space bowEngineSDK
