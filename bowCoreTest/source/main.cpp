@@ -299,7 +299,7 @@ int main() {
                                                                            1);
 
   /// SCENE
-
+  SceneManager::startUp();
   auto activeScene = SceneManager::instance().getActiveScene();
 
   if (!activeScene){

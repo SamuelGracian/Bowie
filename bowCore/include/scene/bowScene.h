@@ -6,7 +6,7 @@ namespace bowEngineSDK
 {
 class Component;
 
-class Scene
+class BOW_CORE_EXPORT Scene
 {
  public:
 
@@ -18,19 +18,6 @@ class Scene
   SPtr<Actor>
   createActor();
   
-  /**
-  * @brief
-  *  Add the root actors to the scene
-  * @param actor: Sptr to a root actor.
-  * @return none.
-  */
-  FORCEINLINE
-  void
-  addRootActor(const SPtr<Actor>& actor){
-    if (actor) {
-      m_rootActors.push_back(actor);
-   }
-  }
 
   /*
   * @brief
@@ -73,6 +60,10 @@ class Scene
     if (!actor) {
       BOW_LOG_ERROR("Invalid actor" << std::endl);
       return;
+    }
+
+    for (const auto& child : actor->getChildren()) {
+      collectActorsWithComponent<ComponentType>(child, result);
     }
 
     if (actor->hasComponent<ComponentType>()) {

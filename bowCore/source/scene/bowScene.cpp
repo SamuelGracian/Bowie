@@ -5,7 +5,7 @@ namespace bowEngineSDK
 {
 SPtr<Actor>
 Scene::createActor() {
-  auto actor = std::make_shared<Actor>();
+  auto actor = makeShared<Actor>();
   m_rootActors.push_back(actor);
   return actor;
 }
