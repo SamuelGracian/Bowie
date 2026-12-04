@@ -1,4 +1,5 @@
 #pragma once
+
 #include "bowComponent.h"
 #include "bowSceneGenerals.h"
 
@@ -40,7 +41,6 @@ public:
   getRotation() const {
     return m_rotation;
   }
-
 
 private:
 

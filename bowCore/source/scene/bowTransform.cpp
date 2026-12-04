@@ -1,4 +1,4 @@
-#include "bowTransformComponent.h"
+#include "bowTransform.h"
 
 #include "bowVector3.h"
 #include "bowMatrix.h"
@@ -7,11 +7,10 @@ namespace bowEngineSDK
 {
 
 Transform::Transform()
- {
-  m_position = Vector3(0.0f, 0.0f, 0.0f);
-  m_scale = Vector3(0.0f, 0.0f, 0.0f);
-  m_rotation = Matrix4::ZERO;
-}
+  : m_position(Vector3::ZERO),
+    m_scale(Vector3::ZERO),
+    m_rotation(Matrix4::ZERO)
+{}
 
 Transform::Transform(Vector3& position, Vector3& scale)
   :m_position(position),

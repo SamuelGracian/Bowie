@@ -85,7 +85,7 @@ public:
   moveTo(const Vector3& position);
 
   void
-  growthByPoint(const Vector3& point);
+  growByPoint(const Vector3& point);
 
   /********************************************/
   /*  MEMBERS  */

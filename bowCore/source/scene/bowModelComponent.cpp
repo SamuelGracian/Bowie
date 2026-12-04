@@ -11,5 +11,4 @@ ModelComponent::getModel() const {
   return m_model;
 }
 
-
-}/// name space bowEngineSDK
+}///name space bowEngineSDK

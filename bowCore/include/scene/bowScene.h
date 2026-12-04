@@ -1,4 +1,5 @@
 #pragma once
+
 #include "bowCoreRequisites.h"
 #include "bowActor.h"
 
@@ -17,7 +18,6 @@ class BOW_CORE_EXPORT Scene
 
   SPtr<Actor>
   createActor();
-  
 
   /*
   * @brief
@@ -27,7 +27,7 @@ class BOW_CORE_EXPORT Scene
   */
   FORCEINLINE
   const Vector<SPtr<Actor>>&
-  getRootActors()const{
+  getRootActors() const {
     return m_rootActors;
   }
 

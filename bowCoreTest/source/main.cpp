@@ -24,7 +24,7 @@
 #include "bowScene.h"
 #include "bowSceneManager.h"
 #include "bowSwapChain.h"
-#include "bowTransformComponent.h"
+#include "bowTransform.h"
 #include "bowVector4.h"
 #include "bowVector3.h"
 #include "bowWindow.h"

@@ -90,7 +90,7 @@ public:
 
   /**
   * @brief
-  *  TransformComponent a 3D position represented as a vector3
+  *  Transform a 3D position represented as a vector3
      and transform it to a vector4.
      To make the conversion this function reads the translation from the last row.
   * @param vector: vector to transform.

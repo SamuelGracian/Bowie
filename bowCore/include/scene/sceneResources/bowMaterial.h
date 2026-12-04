@@ -44,7 +44,7 @@ public:
   */
   BOW_CORE_EXPORT
   void
-  setMaterial() const;
+  setTexture() const;
 
   /**
   * @brief
@@ -55,7 +55,7 @@ public:
   */
   FORCEINLINE
   void
-  setTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture){
+  saveTexture(MATERIAL_TEXTURES::E type, SPtr<Texture2D> texture) {
     textures[type] = texture;
   }
 
@@ -68,12 +68,9 @@ public:
   bool
   isValid() const;
 
-  BOW_CORE_EXPORT
-  COMPONENT_TAG::E
-  getTag() const override;
+  BOW_COMPONENT_TAG(COMPONENT_TAG::Texture);
 
  private:
    Map<MATERIAL_TEXTURES::E, SPtr<Texture2D>> textures;
-   static const COMPONENT_TAG::E kComponentTag;
 };
-}
+}/// name space bowEngineSDK

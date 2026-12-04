@@ -5,9 +5,6 @@
 namespace bowEngineSDK
 {
 
-const COMPONENT_TAG::E
-MaterialComponent::kComponentTag = COMPONENT_TAG::Texture;
-
 void
 MaterialComponent::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& texturePath) {
   for (const auto& texturePair : texturePath) {
@@ -23,7 +20,7 @@ MaterialComponent::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& textureP
 }
 
 void
-MaterialComponent::setMaterial() const {
+MaterialComponent::setTexture() const {
   GraphicsAPI& grapi = GraphicsAPI::instance();
   for (const auto& texturePair : textures) {
     if (!texturePair.second) {
@@ -44,10 +41,4 @@ MaterialComponent::isValid()const {
   return true;
 }
 
-COMPONENT_TAG::E
-MaterialComponent::getTag() const {
-  return kComponentTag;
-}
-
-
-}
+}/// name space bowEngineSDK

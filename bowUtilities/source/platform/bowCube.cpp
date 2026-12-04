@@ -11,7 +11,7 @@ AAB::AAB(const Vector<Vector3>& points)
    maxPoint(0.0f,0.0f,0.0f)
 {
   for (const Vector3& point : points) {
-    growthByPoint(point);
+    growByPoint(point);
   }
 }
 
@@ -45,7 +45,7 @@ AAB::moveTo(const Vector3& destiny) {
 }
 
 void
-AAB::growthByPoint(const Vector3& point) {
+AAB::growByPoint(const Vector3& point) {
 
     if (point.x < minPoint.x) {
       minPoint.x = point.x;

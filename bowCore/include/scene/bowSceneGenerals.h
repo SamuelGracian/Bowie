@@ -25,4 +25,4 @@ struct ModelVertex
   Vector2 texture;
 };
 
-}
+}/// name space bowEngineSDK

@@ -1,12 +1,9 @@
 #include "bowActor.h"
 
-#include <memory>
-#include <utility>
-
 #include "bowComponent.h"
 #include "bowModelComponent.h"
 #include "bowBoundingBoxComponent.h"
-#include "bowTransformComponent.h"
+#include "bowTransform.h"
 
 namespace bowEngineSDK
 {
@@ -26,17 +23,15 @@ Actor::getWorldTransformAsMatrix() const {
   }
   return matrixReturn;
 }
+
 void 
 Actor::addChild(const SPtr<Actor>& child) {
   m_children.push_back(child);
   child->m_parent = this;
 }
 
-
 void
 Actor::setTransform(Vector3& position, Vector3& scale) {
   m_transform = Transform(position,scale);
 }
-
-
 } /// name space bowEngineSDK

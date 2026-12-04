@@ -34,14 +34,14 @@ Model3D::load(const String& fileName) {
     return false;
   }
 
-  for (unsigned int meshIndex = 0; meshIndex < scene->mNumMeshes; ++meshIndex) {
+  for (uint8 meshIndex = 0; meshIndex < scene->mNumMeshes; ++meshIndex) {
     aiMesh* mesh = scene->mMeshes[meshIndex];
     if (!mesh)
       continue;
 
-    const uint32_t vertexOffset = static_cast<uint32_t>(m_vertices.size());
+    const uint32 vertexOffset = static_cast<uint32>(m_vertices.size());
 
-    for (unsigned int i = 0; i < mesh->mNumVertices; ++i) {
+    for (uint8 i = 0; i < mesh->mNumVertices; ++i) {
       ModelVertex vertex;
       vertex.position = Vector4(
         mesh->mVertices[i].x,
@@ -90,18 +90,18 @@ Model3D::load(const String& fileName) {
       m_vertices.push_back(vertex);
     }
 
-    for (unsigned int i = 0; i < mesh->mNumFaces; ++i) {
+    for (uint8 i = 0; i < mesh->mNumFaces; ++i) {
       const aiFace& face = mesh->mFaces[i];
 
-      for (unsigned int j = 0; j < face.mNumIndices; ++j) {
-        uint32_t index = vertexOffset + face.mIndices[j];
+      for (uint8 j = 0; j < face.mNumIndices; ++j) {
+        uint32 index = vertexOffset + face.mIndices[j];
 
         if (index > UINT16_MAX) {
-          std::cout << "Error: model has too many vertices for uint16_t indices." << std::endl;
+          BOW_LOG_ERROR("Error: model has too many vertices for uint16_t indices.");
           return false;
         }
 
-        m_indices.push_back(static_cast<uint16_t>(index));
+        m_indices.push_back(static_cast<uint16>(index));
       }
     }
   }

@@ -14,7 +14,6 @@ class BOW_CORE_EXPORT Component
 
   virtual ~Component() = default;
 
-
   virtual
   COMPONENT_TAG::E
   getTag() const = 0;

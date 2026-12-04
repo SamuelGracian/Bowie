@@ -44,7 +44,7 @@ class BOW_CORE_EXPORT ModelComponent : public Component
 
   FORCEINLINE
   Vector<ModelVertex>
-  getModelVertex()const {
+  getModelVertex() const {
     return m_model->getVertices();
   }
 

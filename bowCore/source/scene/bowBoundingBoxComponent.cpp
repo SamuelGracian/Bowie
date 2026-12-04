@@ -12,7 +12,7 @@ BoundingBoxComponent::BoundingBoxComponent()
 void
 BoundingBoxComponent::resizeFromVertices(const Vector<ModelVertex>& vertices) {
     for (const ModelVertex& vertex : vertices) {
-      m_boundingBox.growthByPoint({ vertex.position.x,
+      m_boundingBox.growByPoint({ vertex.position.x,
                                     vertex.position.y,
                                     vertex.position.z });
     }

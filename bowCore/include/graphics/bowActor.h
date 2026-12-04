@@ -1,17 +1,14 @@
 #pragma once 
 
 #include "bowCoreRequisites.h"
-#include "bowTransformComponent.h"
+#include "bowTransform.h"
 
 namespace bowEngineSDK
 {
 
 class Component;
-class ModelComponent;
-class MaterialComponent;
-class BoundingBoxComponent;
 
-class  Actor
+class Actor
 {
 public:
 
@@ -29,13 +26,12 @@ public:
   * @return Matrix4.
   */
   BOW_CORE_EXPORT
-    Matrix4
-    getTransformMatrix() const;
-
+  Matrix4
+  getTransformMatrix() const;
 
   BOW_CORE_EXPORT
-    Matrix4
-    getWorldTransformAsMatrix() const;
+  Matrix4
+  getWorldTransformAsMatrix() const;
 
   /**
   * @brief
@@ -44,22 +40,39 @@ public:
   * @return: none
   */
   BOW_CORE_EXPORT
-    void
-    addChild(const SPtr<Actor>& child);
-
-
+  void
+  addChild(const SPtr<Actor>& child);
+  
+  /*
+  * @brief
+  *  Sets the actor transform.
+  * @param position: new position for the actor, scale: new scale.
+  * @return none.
+  */
   BOW_CORE_EXPORT
-    void
-    setTransform(Vector3& position, Vector3& scale);
+  void
+  setTransform(Vector3& position, Vector3& scale);
 
+  /**
+  * @brief
+  *  Get all the children from this actor.
+  * @param none.
+  * @return Vector wit all the children.
+  */
   const Vector<SPtr<Actor>>
-    getChildren() const {
+  getChildren() const {
     return m_children;
   }
 
+  /**
+  * @brief
+  *  Check if the actor has X type of component.
+  * @param <ComponentType> component to check.
+  * @return Returns true, if the actor has X component.
+  */
   template <typename ComponentType>
   bool
-    hasComponent() const {
+  hasComponent() const {
     static_assert(std::is_base_of_v<Component, ComponentType>,
                   "Object needs to be a component");
 
@@ -72,6 +85,12 @@ public:
     return false;
   }
 
+  /**
+  * @brief
+  *  Create a component and adds it to the components vector.
+  * @param <ComponentType> new component to create.
+  * @return ComponentType*: pointer to the created component.
+  */
   template <typename ComponentType>
   ComponentType*
   createComponent() {
@@ -83,6 +102,12 @@ public:
     return static_cast<ComponentType*>(m_components.back().get());
   }
 
+  /**
+  * @brief
+  *  Gets X component if its on the components vector.
+  * @param <ComponentType> component to be searched in the vector.
+  * @return ComponetType* Pointer to the actors component.
+  */
   template<typename ComponentType>
   ComponentType*
   getComponent() {
@@ -100,13 +125,9 @@ public:
     return nullptr;
   }
 
-
-
  private:
   friend class Actor;
   friend class Scene;
-
-
 
  private:
   Vector<UPtr<Component>> m_components;

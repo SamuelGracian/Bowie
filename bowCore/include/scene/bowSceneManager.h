@@ -6,7 +6,7 @@ namespace bowEngineSDK
 {
 class Scene;
 
-class SceneManager : public Module <SceneManager>
+class SceneManager : public Module<SceneManager>
 {
  public:
 
@@ -23,11 +23,11 @@ class SceneManager : public Module <SceneManager>
   }
 
  private:
-   friend class Module<SceneManager>;
+  friend class Module<SceneManager>;
 
-   SceneManager() = default;
+  SceneManager() = default;
 
-   SPtr<Scene> m_activeScene;
-
+  SPtr<Scene> m_activeScene;
 };
 }/// name space bowEngineSDK
+
