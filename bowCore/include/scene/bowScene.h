@@ -39,13 +39,13 @@ class BOW_CORE_EXPORT Scene
   */
   template<typename ComponentType>
   Vector<SPtr<Actor>>
-  getActorWithComponents() const {
+  getActorsWithComponent() const {
     static_assert(std::is_base_of_v<Component, ComponentType>,
                   "Component type has to be a component");
     
     Vector<SPtr<Actor>> result;
 
-    for (const auto& rootActor : m_rootActors) {
+    for (const SPtr<Actor>& rootActor : m_rootActors) {
       collectActorsWithComponent<ComponentType>(rootActor, result);
     }
     return result;
@@ -56,13 +56,13 @@ class BOW_CORE_EXPORT Scene
   template<typename ComponentType>
   void
   collectActorsWithComponent(const SPtr<Actor>& actor,
-                             Vector<SPtr<Actor>>& result) {
+                             Vector<SPtr<Actor>>& result) const {
     if (!actor) {
       BOW_LOG_ERROR("Invalid actor" << std::endl);
       return;
     }
 
-    for (const auto& child : actor->getChildren()) {
+    for (const SPtr<Actor>& child : actor->getChildren()) {
       collectActorsWithComponent<ComponentType>(child, result);
     }
 

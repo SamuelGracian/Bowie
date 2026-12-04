@@ -8,10 +8,10 @@ namespace bowEngineSDK
 {
 class Vector3;
 
-class BOW_CORE_EXPORT BoundingBox : public Component
+class BOW_CORE_EXPORT BoundingBoxComponent : public Component
 {
  public:
-  BoundingBox();
+  BoundingBoxComponent();
  
   void
   resizeFromVertices(const Vector<ModelVertex>& vertices);

@@ -14,6 +14,8 @@
 #include "bowCube.h"
 #include "bowGraphicsAPI.h"
 #include "bowRenderTargetView.h"
+#include "bowIndexBuffer.h"
+#include "bowVertexBuffer.h"
 #include "bowMaterial.h"
 #include "bowMath.h"
 #include "bowMatrix.h"
@@ -64,6 +66,8 @@ SPtr<SamplerState> g_sampler = nullptr;
 SPtr<ConstBuffer> g_constBufferCamera = nullptr;
 SPtr<RasterizerState> g_rasterizer = nullptr;
 Vector<WeakPtr<RenderTargetView>> gRenderTVS;
+GeneralConstBuffer cameraData;
+
 
 String
 readFileToString(const WString& _filePath) {
@@ -152,7 +156,8 @@ void updateCameraInput(float deltaTime,
 }
 
 void
-createGraphicsResources(const SPtr<DisplaySurface>& window) {
+createGraphicsResources(const SPtr<DisplaySurface>& window,
+                        float width, float height) {
 
   using LoadPluginFunction = void (*)();
   DynamicLibrary plugin("bowDx11API.dll");
@@ -160,7 +165,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!plugin.load()) {
     std::cout << "Failed to load library" << std::endl;
     GraphicsAPI::shutDown();
-    return -1;
   }
   
   auto loadPlug = plugin.getSymbol<LoadPluginFunction>("loadPlugin");
@@ -168,7 +172,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (loadPlug == nullptr) {
     std::cout << "Failed to find plugin" << std::endl;
     GraphicsAPI::shutDown();
-    return -1;
   }
 
   loadPlug();
@@ -179,7 +182,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!grapi.init(window)) {
     std::cout << "Failed to init graphics api" << std::endl;
     GraphicsAPI::shutDown();
-    return -1;
   }
 
   /// SHADERS
@@ -191,7 +193,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!g_pixelShader)     {
     std::cout << "Failed to create shader" << std::endl;
     GraphicsAPI::shutDown();
-    return-1;
   }
 
   g_vertexShader = grapi.createVertexShader(
@@ -202,7 +203,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!g_vertexShader) {
     std::cout << "Failed to create vertex shader" << std::endl;
     GraphicsAPI::shutDown();
-    return-1;
   }
 
   /// DEPTH STENCIL VIEW
@@ -216,7 +216,7 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!g_swapChain) {
     GraphicsAPI::shutDown();
     std::cout << "Failed to start swap chain" << std::endl;
-    return -1;
+
   }
 
   /// RENDER TARGET VIEW  
@@ -227,7 +227,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!g_sampler)     {
     std::cout << "Failed to create sampler" << std::endl;
     GraphicsAPI::shutDown();
-    return -1;
   }
 
   Matrix4 perspective = Matrix4::perspective(Math::PI / 4.0f,
@@ -235,7 +234,7 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
                                            0.01f, 1000.0f);
   ///const buffer for camera
   
-  GeneralConstBuffer cameraData;
+
   //cameraData.View = view;
   cameraData.Perspective = perspective;
   cameraData.worldMatrix = Matrix4::IDENTITY;
@@ -250,7 +249,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!g_constBufferCamera) {
     BOW_LOG_ERROR("Failed to create camera const buffer" << std::endl);
     GraphicsAPI::shutDown();
-    return -1;
   }
 
   /// RASTERIZER STATE
@@ -259,7 +257,6 @@ createGraphicsResources(const SPtr<DisplaySurface>& window) {
   if (!g_rasterizer)     {
     std::cout << "Failed to create rasterizer state" << std::endl;
     GraphicsAPI::shutDown();
-    return -1;
   }
 }
 
@@ -288,8 +285,9 @@ int main() {
     return -1;
   }
 
-  createGraphicsResources(window);
+  createGraphicsResources(window,width,height);
 
+  GraphicsAPI& grapi = GraphicsAPI::instance();
   // Resource Loading
   /*
   *  3D MODEL
@@ -360,7 +358,7 @@ int main() {
     return -1;
   }
 
-  // Camera
+
   Vector3 lookingAt = pistolBoundingBoxComponent->getCenter();
   Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBoundingBoxComponent->getSize().z + 6.0f);
   Matrix4 view;
@@ -386,10 +384,10 @@ int main() {
     cameraData.View = view;
     cameraData.cameraPosition = eye;
 
-    //grapi.updateConstBuffer(
-    //  g_constBufferCamera,
-    //  sizeof(GeneralConstBuffer),
-    //  &cameraData);
+    grapi.updateConstBuffer(
+      g_constBufferCamera,
+      sizeof(GeneralConstBuffer),
+      &cameraData);
 
     grapi.setRenderTargetViews(gRenderTVS,
                                g_depthSV);
@@ -433,11 +431,11 @@ int main() {
 
       cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
 
-      grapi.updateConstBuffer(p_constBufferCamera,
+      grapi.updateConstBuffer(g_constBufferCamera,
                               sizeof(GeneralConstBuffer),
                               &cameraData);
 
-      grapi.setConstBuffer(p_constBufferCamera, 0);
+      grapi.setConstBuffer(g_constBufferCamera, 0);
 
       /// model buffers
       grapi.setVertexBuffer(vertexBuffer,
@@ -447,7 +445,7 @@ int main() {
       grapi.setIndexBuffer(indexBuffer,
                            TEXTURE_FORMAT::kR16_UINT);
 
-      grapi.drawIndexed(indexBuffer->getCount(),0);
+      grapi.drawIndexed(model->getIndexCount(),0);
     }
     
     g_swapChain->present(1, 0);
