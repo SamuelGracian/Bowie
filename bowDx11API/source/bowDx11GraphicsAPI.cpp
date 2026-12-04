@@ -1675,7 +1675,6 @@ Dx11GraphicsAPI::setTexture2D(uint32 slot, WeakPtr<Texture2D>texture) {
   if (m_immediateContext == nullptr)
     return;
 
-
   if (texture.expired()) {
     ID3D11ShaderResourceView* nullView[1] = { nullptr };
     m_immediateContext->PSSetShaderResources(slot, 1, nullView);
@@ -1691,7 +1690,6 @@ Dx11GraphicsAPI::setTexture2D(uint32 slot, WeakPtr<Texture2D>texture) {
     }
   }
 
-
   if (auto dxRTV = staticPointerCast<Dx11RenderTargetView>(base)) {
     if (dxRTV->m_resourceView) {
       m_immediateContext->PSSetShaderResources(slot, 1, &dxRTV->m_resourceView);
@@ -1699,12 +1697,10 @@ Dx11GraphicsAPI::setTexture2D(uint32 slot, WeakPtr<Texture2D>texture) {
     }
   }
 
-
   {
     ID3D11ShaderResourceView* nullView[1] = { nullptr };
     m_immediateContext->PSSetShaderResources(slot, 1, nullView);
   }
 }
-
 
 }/// name space bowEngineSDK

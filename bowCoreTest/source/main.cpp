@@ -343,15 +343,21 @@ int main() {
   * BOUNDING BOX
   * create Bounding box
   */
-  BoundingBoxComponent* pistolBoundingBoxComponent = pistolActor->createComponent<BoundingBoxComponent>();
+  BoundingBoxComponent* pistolBoundingBoxComponent =
+    pistolActor->createComponent<BoundingBoxComponent>();
+
   pistolBoundingBoxComponent->resizeFromVertices(pistolModelComponent->getModelVertex());
 
-  MaterialComponent* pistolMaterialComponent = pistolActor->createComponent<MaterialComponent>();
+  MaterialComponent* pistolMaterialComponent =
+    pistolActor->createComponent<MaterialComponent>();
+
   pistolMaterialComponent->loadTexture({
     {MATERIAL_TEXTURES::kNormal, "RawData/Textures/base_normal.jpg"},
     {MATERIAL_TEXTURES::kAlbedo, "RawData/Textures/drakefire_pistol_low_a.jpg"},
     {MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
   });
+
+  pistolMaterialComponent->setTexture();
 
   if (!pistolActor->hasComponent<ModelComponent>()) {
     BOW_LOG_ERROR("Actor has no model Component" << std::endl);
