@@ -1,18 +1,17 @@
 #include "bowActor.h"
 
-#include "bowComponent.h"
-#include "bowModelComponent.h"
-#include "bowBoundingBoxComponent.h"
 #include "bowTransform.h"
+#include "bowMatrix.h"
 
 namespace bowEngineSDK
 {
 Matrix4
 Actor::getTransformMatrix() const {
-  return Matrix4::IDENTITY *
-    Matrix4::fromScaleVector(m_transform.getScale()) *
-    m_transform.getRotation() *
-    Matrix4::fromTranslationVector(m_transform.getPosition());
+  const Matrix4 S = Matrix4::fromScaleVector(m_transform.getScale());
+  const Matrix4 R = m_transform.getRotation();
+  const Matrix4 T = Matrix4::fromTranslationVector(m_transform.getPosition());
+
+  return  S * R * T;
 }
 
 Matrix4
@@ -31,7 +30,8 @@ Actor::addChild(const SPtr<Actor>& child) {
 }
 
 void
-Actor::setTransform(Vector3& position, Vector3& scale) {
-  m_transform = Transform(position,scale);
+Actor::setTransform(const Vector3& position, const Vector3& scale) {
+  m_transform.setPosition(position);
+  m_transform.setScale(scale);
 }
 } /// name space bowEngineSDK

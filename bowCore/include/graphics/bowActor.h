@@ -51,7 +51,7 @@ public:
   */
   BOW_CORE_EXPORT
   void
-  setTransform(Vector3& position, Vector3& scale);
+  setTransform(const Vector3& position, const Vector3& scale);
 
   /**
   * @brief

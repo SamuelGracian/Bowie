@@ -14,7 +14,7 @@ Model3D::~Model3D() {
   if (m_vertexBuffer) {
     m_vertexBuffer = nullptr;
   }
-  }
+ }
 
 bool
 Model3D::load(const String& fileName) {
@@ -154,6 +154,4 @@ SPtr<IndexBuffer>
 Model3D::getIndexBuffer() const {
   return m_indexBuffer;
 }
-
-
-}
+}/// namespace bowEngineSDK

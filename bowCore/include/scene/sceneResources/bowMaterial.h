@@ -44,7 +44,7 @@ public:
   */
   BOW_CORE_EXPORT
   void
-  setTexture() const;
+  setTextures() const;
 
   /**
   * @brief
@@ -71,6 +71,6 @@ public:
   BOW_COMPONENT_TAG(COMPONENT_TAG::Texture);
 
  private:
-   Map<MATERIAL_TEXTURES::E, SPtr<Texture2D>> textures;
+  Map<MATERIAL_TEXTURES::E, SPtr<Texture2D>> textures;
 };
 }/// name space bowEngineSDK

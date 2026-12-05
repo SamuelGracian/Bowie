@@ -21,16 +21,16 @@ class VertexBuffer;
 class Model3D
 {
  public:
-  //**
-  //* @brief 
-  //*  Default constructor, sets everything as 0 or nullptr.
-  //*/
+  /**
+  * @brief 
+  *  Default constructor, sets everything as 0 or nullptr.
+  */
    Model3D() = default;
 
-  //**
-  //* @brief
-  //*  Default destructor
-  //*/
+  /**
+  * @brief
+  *  Default destructor
+  */
   BOW_CORE_EXPORT
   ~Model3D();
 

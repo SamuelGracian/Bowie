@@ -107,7 +107,7 @@ void updateCameraInput(float deltaTime,
                        Vector3& eye,
                        Vector3& at,
                        const Vector3& up) {
-  constexpr float cameraSpeed = 15.0f;
+  constexpr float cameraSpeed = 20.0f;
 
   Vector3 forward = at - eye;
   forward.y = 0.0f;
@@ -291,9 +291,12 @@ int main() {
   // Resource Loading
   /*
   *  3D MODEL
+  * drakefire_pistol_low.obj
+  * wood.obj
+  * rex_norm.obj
   */
   SPtr<Model3D> pistolModel = makeShared<Model3D>();
-  if (!pistolModel->load("RawData/models/drakefire_pistol_low.obj")) {
+  if (!pistolModel->load("RawData/models/rex_norm.obj")) {
     BOW_LOG_ERROR("Failed to load model" << std::endl);
     return -1;
   }
@@ -357,13 +360,8 @@ int main() {
     {MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
   });
 
-  pistolMaterialComponent->setTexture();
-
-  if (!pistolActor->hasComponent<ModelComponent>()) {
-    BOW_LOG_ERROR("Actor has no model Component" << std::endl);
-    return -1;
-  }
-
+  //pistolActor->setTransform(Vector3::ZERO,
+  //                          Vector3(75.0f, 75.0f, 75.0f));
 
   Vector3 lookingAt = pistolBoundingBoxComponent->getCenter();
   Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBoundingBoxComponent->getSize().z + 6.0f);
@@ -385,6 +383,7 @@ int main() {
                       lookingAt,
                       Vector3::UP);
 
+    BOW_LOG_INFO(eye.x << eye.y << eye.z);
 
     view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
     cameraData.View = view;
@@ -413,9 +412,6 @@ int main() {
 
     grapi.setSamplerState(0, g_sampler);
     
-
-    grapi.setVertexShader(g_vertexShader);
-    grapi.setPixelShader(g_pixelShader);
     grapi.setTopology(TOPOLOGY_TYPE::kTriangleList);
 
 
@@ -427,6 +423,12 @@ int main() {
       if (!modelComponent) {
         continue;
       }
+
+      MaterialComponent* material = actor->getComponent<MaterialComponent>();
+      if (!material) {
+        continue;
+      }
+      material->setTextures();
 
       SPtr<Model3D> model = modelComponent->getModel();
       SPtr<IndexBuffer> indexBuffer = model->getIndexBuffer();

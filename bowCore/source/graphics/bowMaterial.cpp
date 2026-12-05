@@ -1,5 +1,5 @@
 #include "bowMaterial.h"
-#include "bowGraphicsAPI.h"
+
 #include "bowGraphicsAPI.h"
 
 namespace bowEngineSDK
@@ -20,7 +20,7 @@ MaterialComponent::loadTexture(const Map<MATERIAL_TEXTURES::E, String>& textureP
 }
 
 void
-MaterialComponent::setTexture() const {
+MaterialComponent::setTextures() const {
   GraphicsAPI& grapi = GraphicsAPI::instance();
   for (const auto& texturePair : textures) {
     if (!texturePair.second) {
@@ -40,5 +40,4 @@ MaterialComponent::isValid()const {
   }
   return true;
 }
-
 }/// name space bowEngineSDK

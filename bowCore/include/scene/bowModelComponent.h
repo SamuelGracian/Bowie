@@ -10,18 +10,18 @@ class BOW_CORE_EXPORT ModelComponent : public Component
 {
  public:
 
-   /**
-   * @brief
-   *  Default constructor, sets the tag as a model component.
-   */
-   ModelComponent();
-
-   /**
-   * @brief
-   *  Sets the model member.
-   * @param _model3D: shared pointer to a model.
-   * @return true if the set of the model was correctly.
-   */
+  /**
+  * @brief
+  *  Default constructor, sets the tag as a model component.
+  */
+  ModelComponent();
+  
+  /**
+  * @brief
+  *  Sets the model member.
+  * @param _model3D: shared pointer to a model.
+  * @return true if the set of the model was correctly.
+  */
   FORCEINLINE
   bool 
   setModel(const SPtr<Model3D>& _model3D) {
@@ -46,6 +46,18 @@ class BOW_CORE_EXPORT ModelComponent : public Component
   Vector<ModelVertex>
   getModelVertex() const {
     return m_model->getVertices();
+  }
+
+  FORCEINLINE
+  SPtr<IndexBuffer>
+  getIndexBuffer()const {
+    return m_model->getIndexBuffer();
+  }
+
+  FORCEINLINE
+  SPtr<VertexBuffer>
+  getVertexBuffer() {
+    return m_model->getVertexBuffer();
   }
 
   BOW_COMPONENT_TAG(COMPONENT_TAG::Model);

@@ -15,7 +15,14 @@ class BOW_CORE_EXPORT Scene
   ~Scene() = default;
 
   Scene(const Scene&) = delete;
+  Scene& operator*(const Scene&) = delete;
 
+  /**
+  * @brief
+  *  Create an actor object, and adds it to the root.
+  * @param none
+  * @return SPtr to a new actor.
+  */
   SPtr<Actor>
   createActor();
 
@@ -72,7 +79,7 @@ class BOW_CORE_EXPORT Scene
   }
 
  private:
-   Vector <SPtr<Actor>> m_rootActors;
+  Vector <SPtr<Actor>> m_rootActors;
 };
 
 }/// name space bowEngineSDK

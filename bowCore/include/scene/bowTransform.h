@@ -1,7 +1,9 @@
 #pragma once
 
 #include "bowComponent.h"
+#include "bowMatrix.h"
 #include "bowSceneGenerals.h"
+#include "bowVector3.h"
 
 namespace bowEngineSDK
 {
@@ -14,7 +16,7 @@ public:
 
   Transform();
 
-  Transform(Vector3& position, Vector3& scale);
+  Transform(const Vector3& position, const Vector3& scale);
 
   FORCEINLINE
   Vector3
@@ -23,7 +25,7 @@ public:
   }
 
   void
-  setPosition(Vector3& position) {
+  setPosition(const Vector3& position) {
     m_position = position;
   }
 
