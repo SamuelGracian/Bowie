@@ -838,7 +838,7 @@ Dx11GraphicsAPI::setIndexBuffer(WeakPtr<IndexBuffer>buffer,
 
 void
 Dx11GraphicsAPI::updateConstBuffer(WeakPtr<ConstBuffer>_buffer,
-                             const uint32 byteWidth, void* _data) {
+                                   const uint32 byteWidth, void* _data) {
   if (m_immediateContext == nullptr || _buffer.expired() || _data == nullptr) {
     return;
   }
@@ -855,16 +855,6 @@ Dx11GraphicsAPI::updateConstBuffer(WeakPtr<ConstBuffer>_buffer,
                                         _data,
                                         0,
                                         0);
-}
-
-SPtr<Topology>
-Dx11GraphicsAPI::createTopology(TOPOLOGY_TYPE::E _type) {
-  auto topo = makeShared<Dx11Topology>();
-
-  topo->setType(_type);
-
-
-  return topo;
 }
 
 void
@@ -1685,7 +1675,6 @@ Dx11GraphicsAPI::setTexture2D(uint32 slot, WeakPtr<Texture2D>texture) {
   if (m_immediateContext == nullptr)
     return;
 
-
   if (texture.expired()) {
     ID3D11ShaderResourceView* nullView[1] = { nullptr };
     m_immediateContext->PSSetShaderResources(slot, 1, nullView);
@@ -1701,7 +1690,6 @@ Dx11GraphicsAPI::setTexture2D(uint32 slot, WeakPtr<Texture2D>texture) {
     }
   }
 
-
   if (auto dxRTV = staticPointerCast<Dx11RenderTargetView>(base)) {
     if (dxRTV->m_resourceView) {
       m_immediateContext->PSSetShaderResources(slot, 1, &dxRTV->m_resourceView);
@@ -1709,12 +1697,10 @@ Dx11GraphicsAPI::setTexture2D(uint32 slot, WeakPtr<Texture2D>texture) {
     }
   }
 
-
   {
     ID3D11ShaderResourceView* nullView[1] = { nullptr };
     m_immediateContext->PSSetShaderResources(slot, 1, nullView);
   }
 }
-
 
 }/// name space bowEngineSDK

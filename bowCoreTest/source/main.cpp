@@ -4,13 +4,29 @@
 #include <filesystem>
 #include <chrono>
 
+#include "assimp/Importer.hpp"
+#include "assimp/scene.h"
+#include "assimp/postprocess.h"
+
+#include "bowActor.h"
+#include "bowBoundingBoxComponent.h"
+#include "bowComponent.h"
+#include "bowCube.h"
 #include "bowGraphicsAPI.h"
 #include "bowRenderTargetView.h"
+#include "bowIndexBuffer.h"
+#include "bowVertexBuffer.h"
+#include "bowMaterial.h"
 #include "bowMath.h"
 #include "bowMatrix.h"
+#include "bowModel.h"
+#include "bowModelComponent.h"
+#include "bowScene.h"
+#include "bowSceneManager.h"
+#include "bowSwapChain.h"
+#include "bowTransform.h"
 #include "bowVector4.h"
 #include "bowVector3.h"
-#include "bowSwapChain.h"
 #include "bowWindow.h"
 
 #include "bowDynamicLibrary.h"
@@ -42,23 +58,16 @@ struct MoveVertex
   float d;
 };
 
-struct SimpleVertex
-{
-  Vector4 position;
-  Vector4 normals;
-  Vector4 tangent;
-  Vector4 binormals;
-  Vector2 texture;
+SPtr<SwapChain> g_swapChain = nullptr;
+SPtr<PixelShader> g_pixelShader = nullptr;
+SPtr<VertexShader> g_vertexShader = nullptr;
+SPtr<DepthStencilView> g_depthSV = nullptr;
+SPtr<SamplerState> g_sampler = nullptr;
+SPtr<ConstBuffer> g_constBufferCamera = nullptr;
+SPtr<RasterizerState> g_rasterizer = nullptr;
+Vector<WeakPtr<RenderTargetView>> gRenderTVS;
+GeneralConstBuffer cameraData;
 
-  SimpleVertex(
-    const Vector4& pos,
-    const Vector4& normal,
-    const Vector4& tan,
-    const Vector4& binormal,
-    const Vector2& tex)
-    : position(pos), normals(normal), tangent(tan), binormals(binormal),
-    texture(tex) {}
-};/// Simple vertex struct
 
 String
 readFileToString(const WString& _filePath) {
@@ -98,7 +107,7 @@ void updateCameraInput(float deltaTime,
                        Vector3& eye,
                        Vector3& at,
                        const Vector3& up) {
-  constexpr float cameraSpeed = 150.0f;
+  constexpr float cameraSpeed = 20.0f;
 
   Vector3 forward = at - eye;
   forward.y = 0.0f;
@@ -146,8 +155,113 @@ void updateCameraInput(float deltaTime,
   at = eye + forward;
 }
 
-int main() {
+void
+createGraphicsResources(const SPtr<DisplaySurface>& window,
+                        float width, float height) {
+
+  using LoadPluginFunction = void (*)();
+  DynamicLibrary plugin("bowDx11API.dll");
   
+  if (!plugin.load()) {
+    std::cout << "Failed to load library" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+  
+  auto loadPlug = plugin.getSymbol<LoadPluginFunction>("loadPlugin");
+  
+  if (loadPlug == nullptr) {
+    std::cout << "Failed to find plugin" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+
+  loadPlug();
+
+  GraphicsAPI& grapi = GraphicsAPI::instance();
+
+  /// WINDOW
+  if (!grapi.init(window)) {
+    std::cout << "Failed to init graphics api" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+
+  /// SHADERS
+  g_pixelShader = grapi.createPixelShader(
+                   readFileToString(L"RawData/shaders/pixelShaders/Shaders.fxh"),
+                  "PShader",
+                  defines,
+                  4);
+  if (!g_pixelShader)     {
+    std::cout << "Failed to create shader" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+
+  g_vertexShader = grapi.createVertexShader(
+    readFileToString(L"RawData//shaders/vertexShaders/VertexShader.fxh"),
+    "VShader",
+    defines,
+    4);
+  if (!g_vertexShader) {
+    std::cout << "Failed to create vertex shader" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+
+  /// DEPTH STENCIL VIEW
+  g_depthSV = grapi.createDepthStencil(window->getClientWidth(),
+                                       window->getClientHeight(),
+                                       TEXTURE_FORMAT::kD24_UNORM_S8_UINT);
+
+  /// SWAP CHAIN
+  g_swapChain = grapi.createSwapChain(window, TEXTURE_FORMAT::kR8G8B8A8_UNORM);
+
+  if (!g_swapChain) {
+    GraphicsAPI::shutDown();
+    std::cout << "Failed to start swap chain" << std::endl;
+
+  }
+
+  /// RENDER TARGET VIEW  
+  gRenderTVS.push_back(g_swapChain->getRenderTargetView());
+
+  /// SAMPLER STATE
+  g_sampler = grapi.createSamplerState();
+  if (!g_sampler)     {
+    std::cout << "Failed to create sampler" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+
+  Matrix4 perspective = Matrix4::perspective(Math::PI / 4.0f,
+                                           width / height,
+                                           0.01f, 1000.0f);
+  ///const buffer for camera
+  
+
+  //cameraData.View = view;
+  cameraData.Perspective = perspective;
+  cameraData.worldMatrix = Matrix4::IDENTITY;
+  cameraData.shadowView = Matrix4::IDENTITY;
+  cameraData.shadowProjection = Matrix4::IDENTITY;
+  //cameraData.cameraPosition = Eye;
+  cameraData.Shininess = 2;
+
+  g_constBufferCamera = 
+    grapi.createConstBuffer(sizeof(GeneralConstBuffer));
+
+  if (!g_constBufferCamera) {
+    BOW_LOG_ERROR("Failed to create camera const buffer" << std::endl);
+    GraphicsAPI::shutDown();
+  }
+
+  /// RASTERIZER STATE
+  g_rasterizer = grapi.createRasterizerState(CULL_MODE::kCULL_BACK,
+                                             FILL_MODE::kFILL_SOLID, true);
+  if (!g_rasterizer)     {
+    std::cout << "Failed to create rasterizer state" << std::endl;
+    GraphicsAPI::shutDown();
+  }
+}
+
+int main() {
+
   /// VARIABLES
   bool running = true;
   /* WINDOW */
@@ -155,26 +269,10 @@ int main() {
   float height = 600;
   /* DELTA TIME */
   auto pre = std::chrono::high_resolution_clock::now();
-  float time = 0.0f;
   /* COLORS */
   float semiClearColor[4] = { 0.02f, 0.08f, 0.20f, 1.0f };
   /* FLAG */
   uint8 flag = CLEAR_FLAGS::kDepth | CLEAR_FLAGS::kStencil;
-
-  /// Cameras
-  Vector3 Eye(150.0f, 150.0f, 500.0f);
-  Vector3 At(0.0f, 0.0f, 0.0f);
-  Vector3 Up(0.0f, 1.0f, 0.0f);
-
-
-  Matrix4 view = Matrix4::lookAt(Eye, At, Up);
-  Matrix4 perspective = Matrix4::perspective(Math::PI / 4.0f,
-                                             width / height,
-                                             0.01f,1000.0f);
-
-  /// WORLD MATRIX AND TRANSLATIONS
-  Matrix4 modelWorldScale = Matrix4::fromScaleVector(Vector3(50, 50, 50));
-  Vector3 modelWorldTranslation(0.0f, 0.0f, 0.0f);
 
   /// INIT WINDOW
   auto window = makeShared<DisplaySurface>();
@@ -187,304 +285,29 @@ int main() {
     return -1;
   }
 
-  using LoadPluginFunction = void (*)();
-  DynamicLibrary plugin("bowDx11API.dll");
-  
-  if (!plugin.load()) {
-    std::cout << "Failed to load library" << std::endl;
-    GraphicsAPI::shutDown();
-    return -1;
-  }
-  
-  auto loadPlug = plugin.getSymbol<LoadPluginFunction>("loadPlugin");
-  
-  if (loadPlug == nullptr) {
-    std::cout << "Failed to find plugin" << std::endl;
-    GraphicsAPI::shutDown();
-    return -1;
-  }
-
-  loadPlug();
+  createGraphicsResources(window,width,height);
 
   GraphicsAPI& grapi = GraphicsAPI::instance();
-
-  /// WINDOW
-  if (!grapi.init(window)) {
-    std::cout << "Failed to init graphics api" << std::endl;
-    GraphicsAPI::shutDown();
+  // Resource Loading
+  /*
+  *  3D MODEL
+  * drakefire_pistol_low.obj
+  * wood.obj
+  * rex_norm.obj
+  */
+  SPtr<Model3D> pistolModel = makeShared<Model3D>();
+  if (!pistolModel->load("RawData/models/rex_norm.obj")) {
+    BOW_LOG_ERROR("Failed to load model" << std::endl);
     return -1;
   }
 
-  /// SHADERS
-  SPtr<PixelShader>p_ShaderShader = grapi.createPixelShader(
-                                     readFileToString(L"RawData/Shaders.fxh"),
-                                     "PShader",
-                                     defines,
-                                     4);
-  if (!p_ShaderShader)     {
-    std::cout << "Failed to create shader" << std::endl;
-    GraphicsAPI::shutDown();
-    return-1;
-  }
-
-  SPtr<PixelShader>p_pixelShader1 = grapi.createPixelShader(
-                                   readFileToString(L"RawData/PixelShader.fxh"),
-                                   "PShader",
-                                   defines,
-                                   4);
-  if (!p_pixelShader1) {
-    std::cout << "Failed to create pixel shader" << std::endl;
-    GraphicsAPI::shutDown();
-    return-1;
-  }
-
-  SPtr<VertexShader> p_vertexShader = grapi.createVertexShader(
-    readFileToString(L"RawData/VertexShader.fxh"), "VShader", defines, 4);
-  if (!p_vertexShader) {
-    std::cout << "Failed to create vertex shader" << std::endl;
-    GraphicsAPI::shutDown();
-    return-1;
-  }
-
-  /// DEPTH STENCIL VIEW
-  SPtr<DepthStencilView> p_depthSV = grapi.createDepthStencil(window->getClientWidth(),
-                                                              window->getClientHeight(),
-                                                              TEXTURE_FORMAT::kD24_UNORM_S8_UINT);
-
-  /// SWAP CHAIN
-  SPtr<SwapChain> p_swapChain = grapi.createSwapChain(window,
-                                         TEXTURE_FORMAT::kR8G8B8A8_UNORM);
-
-  if (!p_swapChain) {
-    GraphicsAPI::shutDown();
-    std::cout << "Failed to start swap chain" << std::endl;
+  if (!pistolModel->createBuffers()) {
+    BOW_LOG_ERROR("Failed to create buffers" << std::endl);
     return -1;
+   GraphicsAPI::shutDown();
   }
 
-  /// RENDER TARGET VIEW
-  Vector<WeakPtr<RenderTargetView>> gRenderTVS;
-  gRenderTVS.push_back(p_swapChain->getRenderTargetView());
-
-  /// SAMPLER STATE
-  SPtr<SamplerState> p_sampler = grapi.createSamplerState();
-  if (!p_sampler)     {
-    std::cout << "Failed to create sampler" << std::endl;
-    GraphicsAPI::shutDown();
-    return -1;
-  }
-
-  ///const buffer for camera
-  GeneralConstBuffer cameraData;
-  cameraData.View = view;
-  cameraData.Perspective = perspective;
-  cameraData.worldMatrix = Matrix4::IDENTITY;
-  cameraData.shadowView = Matrix4::IDENTITY;
-  cameraData.shadowProjection = Matrix4::IDENTITY;
-  cameraData.cameraPosition = Eye;
-  cameraData.Shininess = 2;
-
-  SPtr<ConstBuffer> p_constBufferCamera = 
-    grapi.createConstBuffer(sizeof(GeneralConstBuffer));
-
-  /// CUBE OBJECTS
-  Vector<SimpleVertex> cubeVertex {
-    // Front
-    // Normal (0,0,1)
-    SimpleVertex({-1.0f, 1.0f, 1.0f, 1.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f,  1.0f, 1.0f, 1.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f, -1.0f, 1.0f, 1.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 1.0f}),
-
-    SimpleVertex({-1.0f, -1.0f, 1.0f, 1.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f}),
-
-    // BACK (-Z)
-    SimpleVertex({ 1.0f, 1.0f, -1.0f, 1.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f}),
-
-    SimpleVertex({-1.0f, 1.0f, -1.0f, 1.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f}),
-
-    SimpleVertex({-1.0f, -1.0f, -1.0f, 1.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 1.0f}),
-
-    SimpleVertex({ 1.0f, -1.0f, -1.0f, 1.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f}),
-
-    // RIGHT (+X)
-    SimpleVertex({ 1.0f, 1.0f, 1.0f, 1.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f,  1.0f, -1.0f, 1.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f, -1.0f, -1.0f, 1.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 1.0f}),
-
-    SimpleVertex({1.0f, -1.0f,1.0f, 1.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, -1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f}),
-
-    // LEFT (-X)
-    SimpleVertex({-1.0f, 1.0f, -1.0f, 1.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f}),
-
-    SimpleVertex({-1.0f, 1.0f, 1.0f, 1.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f}),
-
-    SimpleVertex({-1.0f, -1.0f, 1.0f, 1.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 1.0f}),
-
-    SimpleVertex({-1.0f, -1.0f, -1.0f, 1.0f},
-                 {-1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {0.0f, 1.0f}),
-
-    // TOP (+Y)
-    SimpleVertex({-1.0f, 1.0f, -1.0f, 1.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f,-1.0f, 0.0f},
-                 {0.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f, 1.0f, -1.0f, 1.0f},
-                {0.0f, 1.0f, 0.0f, 0.0f},
-                {1.0f, 0.0f, 0.0f, 0.0f},
-                {0.0f, 0.0f,-1.0f, 0.0f},
-                {1.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f, 1.0f, 1.0f, 1.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f,-1.0f, 0.0f},
-                 {1.0f, 1.0f}),
-
-    SimpleVertex({-1.0f, 1.0f, 1.0f, 1.0f},
-                 {0.0f, 1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f,-1.0f, 0.0f},
-                 {0.0f, 1.0f}),
-
-    // BOTTOM (-Y)
-    SimpleVertex({-1.0f, -1.0f, 1.0f, 1.0f},
-                 {0.0f, -1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {0.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f, -1.0f, 1.0f, 1.0f},
-                 {0.0f,-1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {1.0f, 0.0f}),
-
-    SimpleVertex({ 1.0f, -1.0f, -1.0f, 1.0f},
-                 {0.0f, -1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {1.0f, 1.0f}),
-
-    SimpleVertex({-1.0f, -1.0f, -1.0f, 1.0f},
-                 {0.0f,-1.0f, 0.0f, 0.0f},
-                 {1.0f, 0.0f, 0.0f, 0.0f},
-                 {0.0f, 0.0f, 1.0f, 0.0f},
-                 {0.0f, 1.0f})
-  };
-
-  Vector<uint16> cubeIndices = {
-    /// front
-    0,1,2,0,2,3,
-    /// back
-    4,5,6,4,6,7,
-    /// right
-    8,9,10,8,10,11,
-    /// left
-    12,13,14,12,14,15,
-    /// Top
-    16,17,18,16,18,19,
-    /// bottom
-    20,21,22,20,22,23
-  };
-
-  SPtr<VertexBuffer> p_cubeVertexBuffer = nullptr;
-  SPtr<IndexBuffer> p_cubeIndexBuffer = nullptr;
-
-  //uint32 cubeIndexCount = 0;
-
-  SPtr<IndexBuffer> p_indexBuffer = nullptr;
-  SPtr<VertexBuffer> p_vertexBuffer = nullptr;
-
-  p_indexBuffer = grapi.createIndexBuffer(sizeof(uint16) * 
-                                          static_cast<uint32> (cubeIndices.size()),
-                                          cubeIndices.data());
-
-  p_vertexBuffer = grapi.createVertexBuffer(sizeof(SimpleVertex) *
-                                            static_cast<uint32>(cubeVertex.size()),
-                                            cubeVertex.data());
-
-  /// TOPOLOGY
-  SPtr <Topology> p_topology = grapi.createTopology(TOPOLOGY_TYPE::kTriangleList);
-
-  /// RASTERIZER STATE
-  SPtr<RasterizerState> p_rasterizer = nullptr;
-  p_rasterizer = grapi.createRasterizerState(CULL_MODE::kCULL_BACK,
-                                             FILL_MODE::kFILL_SOLID, true);
-  if (!p_rasterizer)     {
-    std::cout << "Failed to create rasterizer state" << std::endl;
-    GraphicsAPI::shutDown();
-    return -1;
-  }
-
-  /// TEXTURES
+  /// DEFAULT TEXTURES
   SPtr<Texture2D>defaultNormalTexture = grapi.createTexture2DWithImageData(neutralNormal,
                                                                            1,
                                                                            1);
@@ -497,16 +320,54 @@ int main() {
                                                                            1,
                                                                            1);
 
-  SPtr<Texture2D>cubeTexture = grapi.createTexture2DFromFile("RawData/Rocks.jpg");
-  if (!cubeTexture) {
-    std::cout << "Failed to load texture" << std::endl;
-    GraphicsAPI::shutDown();
+  /// ------------------------------------------------------------------------- SCENE
+  SceneManager::startUp();
+  SPtr<Scene> activeScene = makeShared<Scene>();
+  SceneManager::instance().setActiveScene(activeScene);
+  if (!activeScene){
+    BOW_LOG_ERROR("Failed to set active Scene" << std::endl);
     return -1;
   }
 
-  SPtr<Texture2D>cubeTex2 = grapi.createTexture2DFromFile("RawData/12.jpg");
+  SPtr<Actor> pistolActor = activeScene->createActor();
 
-  while (running == true ) {
+  /**
+  * MODEL COMPONENT
+  * Set the 3Dmodel inside the model component
+  */
+  ModelComponent* pistolModelComponent = pistolActor->createComponent<ModelComponent>();
+  if (pistolModelComponent && !pistolModelComponent->setModel(pistolModel)) {
+    BOW_LOG_ERROR("Failed to set modelComponent" << std::endl);
+    return -1;
+    GraphicsAPI::shutDown();
+  }
+
+  /**
+  * BOUNDING BOX
+  * create Bounding box
+  */
+  BoundingBoxComponent* pistolBoundingBoxComponent =
+    pistolActor->createComponent<BoundingBoxComponent>();
+
+  pistolBoundingBoxComponent->resizeFromVertices(pistolModelComponent->getModelVertex());
+
+  MaterialComponent* pistolMaterialComponent =
+    pistolActor->createComponent<MaterialComponent>();
+
+  pistolMaterialComponent->loadTexture({
+    {MATERIAL_TEXTURES::kNormal, "RawData/Textures/base_normal.jpg"},
+    {MATERIAL_TEXTURES::kAlbedo, "RawData/Textures/drakefire_pistol_low_a.jpg"},
+    {MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
+  });
+
+  //pistolActor->setTransform(Vector3::ZERO,
+  //                          Vector3(75.0f, 75.0f, 75.0f));
+
+  Vector3 lookingAt = pistolBoundingBoxComponent->getCenter();
+  Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBoundingBoxComponent->getSize().z + 6.0f);
+  Matrix4 view;
+
+  while (running == true) {
     if (!window->processMessages()) {
       running = false;
     }
@@ -516,88 +377,88 @@ int main() {
     pre = now;
 
     const float deltaTime = elapsed.count();
-    time += elapsed.count();
 
-    updateCameraInput(deltaTime, Eye, At, Up);
+    updateCameraInput(deltaTime,
+                      eye,
+                      lookingAt,
+                      Vector3::UP);
 
-    view = Matrix4::lookAt(Eye, At, Up);
+    BOW_LOG_INFO(eye.x << eye.y << eye.z);
+
+    view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
     cameraData.View = view;
-    cameraData.cameraPosition = Eye;
+    cameraData.cameraPosition = eye;
 
-    const float angle = time * 0.5f;
-    const float cosine = Math::cos(angle);
-    const float sine = Math::sin(angle);
-
-    Matrix4 modelWorldRotation = Matrix4::fromRotationMatrix(
-      1.0f, 0.0f, 0.0f,
-      0.0f, cosine, sine,
-      0.0f, -sine, cosine
-    );
-
-    Matrix4 modelWorld = modelWorldRotation * modelWorldScale;
-    cameraData.worldMatrix = modelWorld;
-
-    grapi.updateConstBuffer(p_constBufferCamera,
-                            sizeof(GeneralConstBuffer),
-                            &cameraData);
+    grapi.updateConstBuffer(
+      g_constBufferCamera,
+      sizeof(GeneralConstBuffer),
+      &cameraData);
 
     grapi.setRenderTargetViews(gRenderTVS,
-                               p_depthSV);
+                               g_depthSV);
 
-    grapi.clearRenderTargetView(p_swapChain->getRenderTargetView(),
+    grapi.clearRenderTargetView(g_swapChain->getRenderTargetView(),
                                 semiClearColor);
 
-    grapi.clearDepthStencilView(p_depthSV,
+    grapi.clearDepthStencilView(g_depthSV,
                                 static_cast<CLEAR_FLAGS::E>(flag),
                                 1.0f,
                                 0);
 
-    grapi.setRasterizerState(p_rasterizer);
+    grapi.setRasterizerState(g_rasterizer);
 
-    grapi.setVertexShader(p_vertexShader);
-    grapi.setPixelShader(p_ShaderShader);
-    //grapi.setPixelShader(p_pixelShader1);
+    grapi.setVertexShader(g_vertexShader);
+    grapi.setPixelShader(g_pixelShader);
 
-    grapi.setSamplerState(0, p_sampler);
-
+    grapi.setSamplerState(0, g_sampler);
+    
     grapi.setTopology(TOPOLOGY_TYPE::kTriangleList);
 
-    grapi.setTexture2D(0,
-                       defaultNormalTexture);
-    grapi.setTexture2D(1,
-                       cubeTexture ? cubeTexture : defaultAlbedoTexture);
 
-    grapi.setTexture2D(2, defaultSpecularTexture);
+    for (const SPtr<Actor>& actor : activeScene->getActorsWithComponent<ModelComponent>()) {
+      if (!actor) {
+        continue;
+      }
+      ModelComponent* modelComponent = actor->getComponent<ModelComponent>();
+      if (!modelComponent) {
+        continue;
+      }
 
-    grapi.setVertexBuffer(
-      p_vertexBuffer,
-      sizeof(SimpleVertex),
-      0
-    );
-    grapi.setIndexBuffer(p_indexBuffer, TEXTURE_FORMAT::kR16_UINT);
-    grapi.setConstBuffer(p_constBufferCamera, 0);
+      MaterialComponent* material = actor->getComponent<MaterialComponent>();
+      if (!material) {
+        continue;
+      }
+      material->setTextures();
 
-    grapi.drawIndexed(
-      static_cast<uint32>(cubeIndices.size()),
-      0
-    );
+      SPtr<Model3D> model = modelComponent->getModel();
+      SPtr<IndexBuffer> indexBuffer = model->getIndexBuffer();
+      SPtr<VertexBuffer> vertexBuffer = model->getVertexBuffer();
+      if (!model || !vertexBuffer || !indexBuffer) {
+        continue;
+      }
 
-    Matrix4 translationMatrix = Matrix4::fromTranslationVector({ 75.f,75.f,75.f });
-    modelWorld *= translationMatrix;
-    cameraData.worldMatrix = modelWorld;
+      cameraData.worldMatrix = actor->getWorldTransformAsMatrix();
 
-    grapi.updateConstBuffer(p_constBufferCamera,
-                            sizeof(GeneralConstBuffer),
-                            &cameraData);
+      grapi.updateConstBuffer(g_constBufferCamera,
+                              sizeof(GeneralConstBuffer),
+                              &cameraData);
 
-    grapi.setTexture2D(1, cubeTex2);
+      grapi.setConstBuffer(g_constBufferCamera, 0);
 
-    grapi.drawIndexed(
-      static_cast<uint32>(cubeIndices.size()), 0);
+      /// model buffers
+      grapi.setVertexBuffer(vertexBuffer,
+                            sizeof(ModelVertex),
+                            0);
 
-    p_swapChain->present(1, 0);
+      grapi.setIndexBuffer(indexBuffer,
+                           TEXTURE_FORMAT::kR16_UINT);
+
+      grapi.drawIndexed(model->getIndexCount(),0);
+    }
+    
+    g_swapChain->present(1, 0);
   }
-
-  GraphicsAPI::shutDown();
-  return 0;
+    GraphicsAPI::shutDown();
+    return 0;
+  
 }

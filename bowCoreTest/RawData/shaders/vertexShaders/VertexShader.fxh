@@ -54,7 +54,7 @@ PSIn VShader(VSIn input)
     float4x4 viewProjection = mul(mul(Projection, View), world);
 
 
-    output.position = mul(viewProjection, input.position);
+  output.position = mul(viewProjection, input.position);
     
     output.WorldPosition = worldPosition.xyz;
     
