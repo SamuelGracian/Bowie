@@ -1,7 +1,7 @@
 #pragma once
 
-#include "bowVector4.h"
 #include "bowVector2.h"
+#include "bowVector4.h"
 
 namespace  bowEngineSDK
 {

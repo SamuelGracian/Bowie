@@ -9,4 +9,13 @@ Scene::createActor() {
   return actor;
 }
 
+void
+Scene::update(float detaTime) {
+  for (const auto& actor : m_rootActors) {
+    if (actor) {
+      actor->update(detaTime);
+    }
+  }
+}
+
 }/// name space bowEngineSDK

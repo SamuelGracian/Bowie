@@ -28,6 +28,12 @@ class BOW_CORE_EXPORT Component
   COMPONENT_TAG::E
   getTag() const = 0;
 
+  virtual
+  void
+  update(float deltaTime) {
+    (void)deltaTime;
+  }
+
 #define BOW_COMPONENT_TAG(ComponentEnum) \
   static COMPONENT_TAG::E   \
   componentTag() {          \

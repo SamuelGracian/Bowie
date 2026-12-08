@@ -1,8 +1,8 @@
 #pragma once 
 
-#include "bowSceneGenerals.h"
 #include "bowComponent.h"
 #include "bowModel.h"
+#include "bowSceneGenerals.h"
 
 namespace bowEngineSDK
 {

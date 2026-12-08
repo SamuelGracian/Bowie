@@ -260,6 +260,52 @@ createGraphicsResources(const SPtr<DisplaySurface>& window,
   }
 }
 
+
+/**
+* Input function, not actually move the actor it self
+*/
+void
+updateActorsTransform(){}
+
+void
+moveActor(float deltaTime, const SPtr<Actor>& actor) {
+
+  constexpr float actorSpeed = 20.0f;
+
+  Vector3 movement(0.0f, 0.0f, 0.0f);
+
+
+  if ((GetAsyncKeyState('Y') & 0x8000) != 0) {
+    movement.z += 1.0f;
+  }
+
+
+  if ((GetAsyncKeyState('H') & 0x8000) != 0) {
+    movement.z -= 1.0f;
+  }
+
+
+  if ((GetAsyncKeyState('G') & 0x8000) != 0) {
+    movement.x -= 1.0f;
+  }
+
+
+  if ((GetAsyncKeyState('J') & 0x8000) != 0) {
+    movement.x += 1.0f;
+  }
+
+  if (movement.sqrMagnitude() <= PlatformMath::KINDA_SMALL_NUMBER) {
+    return;
+  }
+
+  movement = movement.normalize();
+
+  const Vector3 newPosition =
+    actor->getPosition() + movement * actorSpeed * deltaTime;
+
+  actor->setTransform(newPosition, actor->getScale());
+}
+
 int main() {
 
   /// VARIABLES
@@ -288,6 +334,7 @@ int main() {
   createGraphicsResources(window,width,height);
 
   GraphicsAPI& grapi = GraphicsAPI::instance();
+
   // Resource Loading
   /*
   *  3D MODEL
@@ -295,14 +342,26 @@ int main() {
   * wood.obj
   * rex_norm.obj
   */
+  SPtr<Model3D> rexModel = makeShared<Model3D>();
+  if (!rexModel->load("RawData/models/rex_norm.obj")) {
+    BOW_LOG_ERROR("Failed to load rex model" << std::endl);
+    return -1;
+  }
+
+  if (!rexModel->createBuffers()) {
+    BOW_LOG_ERROR("Failed to create rex buffers" << std::endl);
+    return -1;
+    GraphicsAPI::shutDown();
+  }
+
   SPtr<Model3D> pistolModel = makeShared<Model3D>();
-  if (!pistolModel->load("RawData/models/rex_norm.obj")) {
-    BOW_LOG_ERROR("Failed to load model" << std::endl);
+  if (!pistolModel->load("RawData/models/drakefire_pistol_low.obj")) {
+    BOW_LOG_ERROR("Failed to load pistol model" << std::endl);
     return -1;
   }
 
   if (!pistolModel->createBuffers()) {
-    BOW_LOG_ERROR("Failed to create buffers" << std::endl);
+    BOW_LOG_ERROR("Failed to create pistol buffers" << std::endl);
     return -1;
    GraphicsAPI::shutDown();
   }
@@ -330,14 +389,26 @@ int main() {
   }
 
   SPtr<Actor> pistolActor = activeScene->createActor();
+  SPtr<Actor> rexActor = activeScene->createActor();
 
   /**
   * MODEL COMPONENT
   * Set the 3Dmodel inside the model component
   */
-  ModelComponent* pistolModelComponent = pistolActor->createComponent<ModelComponent>();
+  ModelComponent* pistolModelComponent =
+    pistolActor->createComponent<ModelComponent>();
+
   if (pistolModelComponent && !pistolModelComponent->setModel(pistolModel)) {
-    BOW_LOG_ERROR("Failed to set modelComponent" << std::endl);
+    BOW_LOG_ERROR("Failed to set pistol modelComponent" << std::endl);
+    return -1;
+    GraphicsAPI::shutDown();
+  }
+
+  ModelComponent* rexModelComponent =
+    rexActor->createComponent<ModelComponent>();
+
+  if (rexModelComponent && !rexModelComponent->setModel(rexModel)) {
+    BOW_LOG_ERROR("Failed to set rex modelComponent" << std::endl);
     return -1;
     GraphicsAPI::shutDown();
   }
@@ -351,6 +422,13 @@ int main() {
 
   pistolBoundingBoxComponent->resizeFromVertices(pistolModelComponent->getModelVertex());
 
+  BoundingBoxComponent* rexBoundingBoxComponent = /// rex bounding box
+    rexActor->createComponent<BoundingBoxComponent>();
+  rexBoundingBoxComponent->resizeFromVertices(rexModelComponent->getModelVertex());
+
+  /**
+  * MATERIAL COMPONENT
+  */
   MaterialComponent* pistolMaterialComponent =
     pistolActor->createComponent<MaterialComponent>();
 
@@ -360,12 +438,28 @@ int main() {
     {MATERIAL_TEXTURES::kSpecular, "RawData/Textures/base_metallic.jpg"}
   });
 
-  //pistolActor->setTransform(Vector3::ZERO,
-  //                          Vector3(75.0f, 75.0f, 75.0f));
+
+  MaterialComponent* rexMaterialComponent =
+    rexActor->createComponent<MaterialComponent>();
+
+  rexMaterialComponent->loadTexture({
+    {MATERIAL_TEXTURES::kNormal,"RawData/Textures/WhiteTexture.jpg"},
+    {MATERIAL_TEXTURES::kAlbedo,"RawData/Textures/Rex_C.bmp"},
+    {MATERIAL_TEXTURES::kSpecular,"RawData/Textures/WhiteTexture.jpg"}
+  });
+
+
+  /**
+  * Transform
+  */
+  pistolActor->setTransform(Vector3(4.0f, 0.0f, 0.0f),
+                         Vector3(1.0f,1.0f,1.0f));
 
   Vector3 lookingAt = pistolBoundingBoxComponent->getCenter();
   Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBoundingBoxComponent->getSize().z + 6.0f);
   Matrix4 view;
+
+  rexActor->addChild(pistolActor);
 
   while (running == true) {
     if (!window->processMessages()) {
@@ -383,7 +477,11 @@ int main() {
                       lookingAt,
                       Vector3::UP);
 
-    BOW_LOG_INFO(eye.x << eye.y << eye.z);
+    moveActor(deltaTime, rexActor);
+
+    /// INPUT FUNCITON
+  
+    activeScene->update(deltaTime);
 
     view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
     cameraData.View = view;

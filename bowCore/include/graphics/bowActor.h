@@ -30,6 +30,18 @@ public:
   getTransformMatrix() const;
 
   BOW_CORE_EXPORT
+  Vector3
+  getPosition() const {
+    return m_transform.getPosition();
+  }
+
+  BOW_CORE_EXPORT
+  Vector3
+  getScale()const {
+    return m_transform.getScale();
+  }
+
+  BOW_CORE_EXPORT
   Matrix4
   getWorldTransformAsMatrix() const;
 
@@ -125,14 +137,27 @@ public:
     return nullptr;
   }
 
+  void
+  update(float deltaTime);
+
+  void
+  markDirty();
+
  private:
   friend class Actor;
   friend class Scene;
 
+  void
+  updateWordlTransform();
+
  private:
   Vector<UPtr<Component>> m_components;
   Vector<SPtr<Actor>> m_children;
+
   Actor* m_parent = nullptr; /// nullptr = child of scene graph.
   Transform m_transform;
+  
+  Matrix4 m_worldTransform = Matrix4::IDENTITY;
+  bool dirty = true;
 };
 }/// name space bowEngineSDK

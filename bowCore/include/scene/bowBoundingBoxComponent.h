@@ -34,6 +34,9 @@ class BOW_CORE_EXPORT BoundingBoxComponent : public Component
     return m_boundingBox.getSize();
   }
 
+  //void
+  //update(float deltaTime) override;
+
   BOW_COMPONENT_TAG(COMPONENT_TAG::BoundingBox);
 
  protected:

@@ -1,7 +1,7 @@
 #pragma once 
 
-#include "bowCoreRequisites.h"
 #include "bowComponent.h"
+#include "bowCoreRequisites.h"
 
 namespace bowEngineSDK
 {

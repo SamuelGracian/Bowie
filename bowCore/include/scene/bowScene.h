@@ -38,6 +38,10 @@ class BOW_CORE_EXPORT Scene
     return m_rootActors;
   }
 
+  void
+  update(float deltaTime);
+
+
   /*
   * @brief
   *  Get all the actors on scene that have a component.
