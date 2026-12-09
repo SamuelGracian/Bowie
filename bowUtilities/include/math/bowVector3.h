@@ -123,15 +123,15 @@ public:
   normalize() const;
 
   /********************************************/
-/*  OPERTATORS  */
-/********************************************/
+  /*  OPERTATORS  */
+  /********************************************/
 
-/*
-* @brief
-*  Makes an addition to the values of the vector with a given value.
-* @param cons Vector3
-* @return Vector3&
-*/
+  /*
+  * @brief
+  *  Makes an addition to the values of the vector with a given value.
+  * @param cons Vector3
+  * @return Vector3&
+  */
   FORCEINLINE Vector3&
   operator+=(const Vector3& vector) noexcept;
 
@@ -225,8 +225,13 @@ public:
   FORCEINLINE bool
   operator!=(const Vector3& vector) const noexcept;
 
+  /********************************************/
+  /*  MEMBERS  */
+  /********************************************/
+
   static const Vector3 ZERO;
   static const Vector3 UP;
+  static const Vector3 ONE;
 
   float x;
   float y;

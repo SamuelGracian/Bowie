@@ -69,6 +69,7 @@ add_subdirectory(bowUtilitiesTest)
 add_subdirectory(bowCore)
 add_subdirectory(bowCoreTest)
 
+
 if(WIN32) 
   add_subdirectory(bowDx11API)
 endif()

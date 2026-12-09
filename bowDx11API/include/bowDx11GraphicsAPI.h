@@ -507,7 +507,16 @@ public:
   setShadowMapFromDepthView(uint32 slot,
                             WeakPtr<DepthStencilView> shadowDepth) override;
 
-  
+  FORCEINLINE
+  ID3D11Device*
+  getDevice()const noexcept {
+    return m_device;
+  }
+
+  ID3D11DeviceContext*
+  getImmediateContext()const noexcept {
+    return m_immediateContext;
+  }
 
 private:
 
