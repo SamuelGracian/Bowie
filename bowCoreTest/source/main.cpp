@@ -8,11 +8,16 @@
 #include "assimp/scene.h"
 #include "assimp/postprocess.h"
 
+#include <imgui.h>
+#include "backends/imgui_impl_dx11.h"
+#include "backends/imgui_impl_win32.h"
+
 #include "bowActor.h"
 #include "bowBoundingBoxComponent.h"
 #include "bowComponent.h"
 #include "bowCube.h"
 #include "bowGraphicsAPI.h"
+#include "bowDx11GraphicsAPI.h"
 #include "bowRenderTargetView.h"
 #include "bowIndexBuffer.h"
 #include "bowVertexBuffer.h"
@@ -335,6 +340,31 @@ int main() {
 
   GraphicsAPI& grapi = GraphicsAPI::instance();
 
+  /// IMGUI
+  ImGui::CreateContext();
+
+  ImGuiIO& io = ImGui::GetIO();
+  io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+
+  ImGui::StyleColorsDark();
+
+  auto* dx11Api = static_cast<Dx11GraphicsAPI*>(&grapi);
+
+  if (!ImGui_ImplWin32_Init(
+    reinterpret_cast<HWND>(window->getHandle()))) {
+    std::cout << "Failed to initialize ImGui Win32 backend" << std::endl;
+    return -1;
+  }
+
+  if (!ImGui_ImplDX11_Init(
+    dx11Api->getDevice(),
+    dx11Api->getImmediateContext())) {
+    std::cout << "Failed to initialize ImGui DX11 backend" << std::endl;
+    return -1;
+  }
+
+  bool showImguiWindow = true;
+
   // Resource Loading
   /*
   *  3D MODEL
@@ -342,6 +372,7 @@ int main() {
   * wood.obj
   * rex_norm.obj
   */
+
   SPtr<Model3D> rexModel = makeShared<Model3D>();
   if (!rexModel->load("RawData/models/rex_norm.obj")) {
     BOW_LOG_ERROR("Failed to load rex model" << std::endl);
@@ -390,6 +421,7 @@ int main() {
 
   SPtr<Actor> pistolActor = activeScene->createActor();
   SPtr<Actor> rexActor = activeScene->createActor();
+  SPtr<Actor> staticRex = activeScene->createActor();
 
   /**
   * MODEL COMPONENT
@@ -408,6 +440,15 @@ int main() {
     rexActor->createComponent<ModelComponent>();
 
   if (rexModelComponent && !rexModelComponent->setModel(rexModel)) {
+    BOW_LOG_ERROR("Failed to set rex modelComponent" << std::endl);
+    return -1;
+    GraphicsAPI::shutDown();
+  }
+
+  ModelComponent* staticRexComponent = 
+    staticRex->createComponent<ModelComponent>();
+
+  if (staticRexComponent && !staticRexComponent->setModel(rexModel)) {
     BOW_LOG_ERROR("Failed to set rex modelComponent" << std::endl);
     return -1;
     GraphicsAPI::shutDown();
@@ -449,11 +490,23 @@ int main() {
   });
 
 
+   rexMaterialComponent =
+    staticRex->createComponent<MaterialComponent>();
+
+   rexMaterialComponent->loadTexture({
+    {MATERIAL_TEXTURES::kNormal,"RawData/Textures/WhiteTexture.jpg"},
+    {MATERIAL_TEXTURES::kAlbedo,"RawData/Textures/Rex_C.bmp"},
+    {MATERIAL_TEXTURES::kSpecular,"RawData/Textures/WhiteTexture.jpg"}
+                                    });
+
   /**
   * Transform
   */
-  pistolActor->setTransform(Vector3(4.0f, 0.0f, 0.0f),
-                         Vector3(1.0f,1.0f,1.0f));
+  pistolActor->setTransform(Vector3::ZERO,
+                         Vector3(0.5f,0.5f,0.5f));
+
+  staticRex->setTransform(Vector3(-4.0, 0.0f, 0.0f),
+                          Vector3::ONE);
 
   Vector3 lookingAt = pistolBoundingBoxComponent->getCenter();
   Vector3 eye = lookingAt - Vector3(0.0f, 0.0f, pistolBoundingBoxComponent->getSize().z + 6.0f);
@@ -477,10 +530,9 @@ int main() {
                       lookingAt,
                       Vector3::UP);
 
+    /// INPUT FUNCITON
     moveActor(deltaTime, rexActor);
 
-    /// INPUT FUNCITON
-  
     activeScene->update(deltaTime);
 
     view = Matrix4::lookAt(eye, lookingAt, Vector3::UP);
@@ -512,6 +564,18 @@ int main() {
     
     grapi.setTopology(TOPOLOGY_TYPE::kTriangleList);
 
+    
+    /// INIT IMGUI
+    ImGui_ImplDX11_NewFrame();
+    ImGui_ImplWin32_NewFrame();
+    ImGui::NewFrame();
+    ImGui::SetNextWindowSize(ImVec2(300, 200));
+
+    if (showImguiWindow) {
+      ImGui::Begin("bowie", &showImguiWindow);
+      ImGui::Text("ImGui working");
+      ImGui::End();
+    }
 
     for (const SPtr<Actor>& actor : activeScene->getActorsWithComponent<ModelComponent>()) {
       if (!actor) {
@@ -553,10 +617,15 @@ int main() {
 
       grapi.drawIndexed(model->getIndexCount(),0);
     }
-    
+    ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+
     g_swapChain->present(1, 0);
   }
-    GraphicsAPI::shutDown();
-    return 0;
+
+  ImGui_ImplDX11_Shutdown();
+  ImGui_ImplWin32_Shutdown();
+  ImGui::DestroyContext();
+  GraphicsAPI::shutDown();
+  return 0;
   
 }
