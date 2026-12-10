@@ -32,6 +32,9 @@ class VertexBuffer;
 class VertexShader;
 class ViewPort;
 
+using APIDevice = void*;
+using APIContext = void*;
+
 class BOW_CORE_EXPORT GraphicsAPI : public Module <GraphicsAPI>
 {
 public:
@@ -433,5 +436,11 @@ public:
   virtual void
   setShadowMapFromDepthView(uint32 slot,
                             WeakPtr<DepthStencilView> shadowDepth) = 0;
+
+  virtual APIDevice
+  getAPIDevice() const noexcept = 0;
+
+  virtual APIContext
+  getAPIImmediateContext() const noexcept = 0;
 };
 }/// name space bowEngineSDK

@@ -17,7 +17,6 @@
 #include "bowComponent.h"
 #include "bowCube.h"
 #include "bowGraphicsAPI.h"
-#include "bowDx11GraphicsAPI.h"
 #include "bowRenderTargetView.h"
 #include "bowIndexBuffer.h"
 #include "bowVertexBuffer.h"
@@ -348,8 +347,6 @@ int main() {
 
   ImGui::StyleColorsDark();
 
-  auto* dx11Api = static_cast<Dx11GraphicsAPI*>(&grapi);
-
   if (!ImGui_ImplWin32_Init(
     reinterpret_cast<HWND>(window->getHandle()))) {
     std::cout << "Failed to initialize ImGui Win32 backend" << std::endl;
@@ -357,8 +354,8 @@ int main() {
   }
 
   if (!ImGui_ImplDX11_Init(
-    dx11Api->getDevice(),
-    dx11Api->getImmediateContext())) {
+    static_cast<ID3D11Device*>(grapi.getAPIDevice()),
+    static_cast<ID3D11DeviceContext*>(grapi.getAPIImmediateContext()))) {
     std::cout << "Failed to initialize ImGui DX11 backend" << std::endl;
     return -1;
   }
@@ -574,6 +571,7 @@ int main() {
     if (showImguiWindow) {
       ImGui::Begin("bowie", &showImguiWindow);
       ImGui::Text("ImGui working");
+
       ImGui::End();
     }
 
@@ -617,6 +615,8 @@ int main() {
 
       grapi.drawIndexed(model->getIndexCount(),0);
     }
+
+    ImGui::Render();
     ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
     g_swapChain->present(1, 0);
