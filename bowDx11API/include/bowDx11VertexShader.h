@@ -1,3 +1,13 @@
+/************************************************************************/
+/**
+ * @file bowDx11VertexShader.h
+ * @author Samuel G
+ * @date 22/10/2026
+ * @brief
+ * Dx11 implementation for vertex shader.
+ */
+ /*************************************************************************/
+
 #pragma once 
 
 #include "bowVertexShader.h"

@@ -21,9 +21,10 @@ class BOW_PLUGIN_EXPORT Dx11GraphicsAPI final : public GraphicsAPI
 private:
   /**
   * @brief
-  * @param HWND, uin32, uint32, TEXTURE_FORMAT, ID3D11Device
-  *  Window handler, uint32 width, uint32 height,
-  *  TEXTURE_FORMAT format
+  * @param hwnd: window handler.
+  * @param width: client space width.
+  * @param height: client space height.
+  * @param format: format for the dxgi.
   * @return IDXGISwapChain
   *  Returns a pointer of type swap chain.
   */
@@ -35,7 +36,7 @@ private:
   /**
   * @brief
   *  Gets the according DXGI format to the TEXTURE_FORMAT
-  * @param TEXTURE_FORMAT
+  * @param format: the format to test.
   * @return
   *  DXGI_FORMAT
   */
@@ -44,8 +45,8 @@ private:
 
   /**
   * @brief
-  * create back buffer for the render target.
-  * @param IDXGISwapChain*
+  *  create back buffer for the render target.
+  * @param swapChain: swapChain to create the back buffer with.
   * @return ID3D11RendertTargetView*
   */
   ID3D11RenderTargetView*
@@ -54,7 +55,10 @@ private:
   /**
   * @brief
   *  Creates a texture of Dx11 type.
-  * @param uint32 width, uint32 height, const TEXTURE_FORMAT, uint32 bind flag
+  * @param width: texture width.
+  * @param height: texture height.
+  * @param format: texture format.
+  * @param bindFlag: bind flag for the texture.
   * @return ID3D11Texture2D*
   */
   ID3D11Texture2D*
@@ -63,8 +67,8 @@ private:
 
   /**
   * @brief
-  *  Getter for the dx11 bind flags.
-  * @param const uint32 bind flag
+  *  Gets the according Dx11 bind flag..
+  * @param bindFlag: bind flag to test.
   * @return uint32
   *  Value of the bind flag.
   */
@@ -73,8 +77,14 @@ private:
 
   /**
   * @brief
-  * @param
+  *  Compile a shader on dx11.
+  * @param shaderCode: shader.
+  * @param entryPoint: entry point for the shader.
+  * @param: defines: vector of macros.
+  * @param sahderType: Type to define the shader.
+  * @shaderModel: model to set the shader.
   * @return
+  *  ID3DBlob pointer.
   */
   ID3DBlob*
   compileShaderInternal(const String& shaderCode, const String& entryPoint,
@@ -84,16 +94,17 @@ private:
   /**
   * @brief
   *  Creates an input layout.
-  * @param ID3D10ShaderReflection
-  * @return   Vector<D3D11_INPUT_ELEMENT_DESC>
+  * @param reflection: Shader reflection pointer.
+  * @return Returns a vector of input element desc.
   */
   Vector<D3D11_INPUT_ELEMENT_DESC>
   createInputLayoutInternal(ID3D11ShaderReflection* reflection) const;
 
   /**
   * @brief
-  * @param SHADER_TYPE, uint32
-  *   shader type and shader model.
+  *  Gets the corresponding shader model.
+  * @param shaderType: shader type to test.
+  * @param shaderModel: model to check.
   * @return const char*
   */
   const char*
@@ -102,8 +113,8 @@ private:
   /**
   * @brief
   *  Receives a fill mode of type bowie and returns the Dx11 version fo it.
-  * @param FILL_MODE
-  * @return D3D11_FILL_MODE
+  * @param fillMode: mode to check.
+  * @return Returns a Dx11 Fill mode.
   */
   D3D11_FILL_MODE
   getFillModeInternal(FILL_MODE::E fillMode) const;
@@ -111,8 +122,8 @@ private:
   /**
   * @brief
   *  receives a cull mode of type bowie and returns the Dx11 version of it.
-  * @param CULL_MODE
-  * @reutrn D3D11_CULL_MODE
+  * @param cullMode: cull mode to check.
+  * @return returns a Dx11 cull mode.
   */
   D3D11_CULL_MODE
   getCullModeInternal(CULL_MODE::E cullMode) const;
@@ -143,7 +154,7 @@ public:
   *  Draw indexed, non instanced primitives. Internally this function sets the 
   *  Base Vertex Location as 0
   * @param indexCount: number of indices to drawIndexed.
-  *  startIndexLocation: location of the first index read by the GPU from 
+  * @param startIndexLocation: location of the first index read by the GPU from 
   the buffer.
   * @return none
   */
@@ -154,7 +165,8 @@ public:
   /**
   * @brief
   *  Create a swap chain.
-  * @param windowHandler: window handler, format: texture format.
+  * @param windowHandler: window handler
+  * @param format: texture format.
   * @return SharedPtr<SwapChain>
   */
   virtual
@@ -165,7 +177,8 @@ public:
   /**
   * @brief
   * Create an empty buffer. It saves info in the update function.
-  * @param byteWidth: buffer byte Width, slot: slot so assign the buffer to.
+  * @param byteWidth: buffer byte Width
+  * @param slot: slot so assign the buffer to.
   * @return Const buffer object.
   */
   virtual
@@ -175,7 +188,8 @@ public:
   /**
   * @brief
   * Creates and index buffer and sets an initial data.
-  * @param byteWisth: buffer byteWitdh, data: data to save in the index buffer.
+  * @param byteWisth: buffer byteWitdh
+  * @param data: data to save in the index buffer.
   * @return sharedPtr<IndexBuffer>.
   */
   virtual
@@ -185,7 +199,8 @@ public:
   /**
   * @brief
   *  Creates a vertex buffer.
-  * @param byteWidtH: buffer byte width, vertices: model vertices.
+  * @param byteWidtH: buffer byte width
+  * @param vertices: model vertices.
   * @return Vertex buffer object.
   */
   virtual
@@ -196,8 +211,8 @@ public:
   * @brief
   *  Sets the constant buffer with a given data.
   * @param buffer: const buffer to be set.
-  *        slot: shader register slot/
-  *        stages: shader stages receiving the buffer.
+  * @param slot: shader register slot/
+  * @param stages: shader stages receiving the buffer.
   * @return void.
   */
   virtual
@@ -209,9 +224,9 @@ public:
   /**
   * @brief
   *  bind an array of vertex buffer to the input assembler stage.
-  * @param buffer: vertex buffer to be set, stride: size of the elements that
-  *  are to be used from that vertex, buffer.
-  *  offset: one offset value for each buffer in the vertex buffer array.
+  * @param buffer: vertex buffer to be set,
+  * @param stride: size of the elements that are to be used from that vertex.
+  * @param offset: one offset value for each buffer in the vertex buffer array.
   * @return none 
   */
   virtual
@@ -232,8 +247,9 @@ public:
   /**
   * @brief
   *  Updates the info in the given const buffer.
-  * @param buffer: buffer object to update, byteWitdh: new byte width of the buffer.
-  *  data: data to update the const buffer with.
+  * @param buffer: buffer object to update,
+  * @param byteWitdh: new byte width of the buffer.
+  * @param data: data to update the const buffer with.
   * @return void
   */
   virtual
@@ -254,7 +270,9 @@ public:
   /**
   * @brief
   *  Create a depth stencil.
-  * @param with: texture width, height: texture height, format: texture format.
+  * @param with: texture width.
+  * @param height: texture height.
+  * @param format: texture format.
   * @return SharedPtr<DepthStencilView>
   */
   virtual
@@ -265,9 +283,11 @@ public:
   /**
   * @brief
   *  Creates a view port desc.
-  * @param width: window width, height: window height,
-     heightmaxDepth: max depth of the view port, Ranges between 0 and 1.
-     minDepth: min depth of the view port, Ranges between 0 and 1.
+  * @param width: window width.
+  * @param height: window height.
+  * @param heightmaxDepth: max depth of the view port.
+  * @param Ranges between 0 and 1.
+  * @param minDepth: min depth of the view port, Ranges between 0 and 1.
   * @return
   */
   virtual
@@ -287,7 +307,8 @@ public:
   /**
   * @brief
   *  Creates vertex shader object.
-  * @param shader code: shader code, entryPoint: entry point for the shader,
+  * @param shader code: shader code.
+  * @param entryPoint: entry point for the shader,
   *  defines: shaderModel: model of the shader.
   */
   virtual
@@ -299,7 +320,7 @@ public:
   * @brief
   *  Set the vertex shader in the immediate context.
   * @param shader: shader to set
-  * @return
+  * @return void
   */
   virtual
   void
@@ -307,8 +328,9 @@ public:
 
   /**
   * @brief
-  * @param shaderCode:HLSL shader code, entryPoint: function name for the entry
-  *  of the shader. defines: pre process macros, shader type, shader model.
+  * @param shaderCode:HLSL shader code.
+  * @param entryPoint: function name for the entry of the shader. 
+  * @param defines: pre process macros.
   * @return pixel shader
   */
   virtual
@@ -329,8 +351,9 @@ public:
   /**
   * @brief
   *  Creates a 2D texture with the data from an image.
-  * @param imgData: data of the texture, width: texture Width,
-     height: texture height.
+  * @param imgData: data of the texture.
+  * @param width: texture Width.
+  * @param height: texture height.
   * @return 2D texture object.
   */
   virtual
@@ -341,7 +364,8 @@ public:
   /**
   * @brief
   *  Sets the texture in the immediate context.
-  * @param slot: slot to set the texture. texture: texture to set.
+  * @param slot: slot to set the texture.
+  * @param texture: texture to set.
   * @return none.
   */
   virtual
@@ -351,8 +375,9 @@ public:
   /**
   * @brief
   *  Creates a rasterizer state object.
-  * @param cullMode: cull mode, fillMode: fill mode,
-  * dethpClip: depth Clip for the rasterizer.
+  * @param cullMode: cull mode.
+  * @param fillMode: fill mode,
+  * @param dethpClip: depth Clip for the rasterizer.
   * @return rasterizer state
   */
   virtual
@@ -373,8 +398,9 @@ public:
   /**
   * @brief
   *  Creates a render target.
-  * @param width: render target width, height: render target height.
-     format: texture format.
+  * @param width: render target width.
+  * @param height: render target height.
+  * @param format: texture format.
   * @return
   */
   virtual
@@ -385,8 +411,8 @@ public:
   /**
   * @brief
   *  Sets the render target in the immediate context.
-  * @param renderTarget: render target to set. depthStencil: depth stencil for
-  *  the render target.
+  * @param renderTarget: render target to set.
+  * @param depthStencil: depth stencil for the render target.
   * @return none.
   */
   virtual
@@ -397,8 +423,8 @@ public:
   /**
   * @brief
   *  Sets an array of render targets.
-  * @param renderTargets: array of render targets,
-     depthStencil: for the render targets.
+  * @param renderTargets: array of render targets.
+  * @param depthStencil: for the render targets.
   * @return none
   */
   virtual
@@ -409,8 +435,8 @@ public:
   /**
   * @brief
   *  Sets all elements in the render target to one value.
-  * @param renderTarget: render target to clear, color: value to set the render
-  *  target.
+  * @param renderTarget: render target to clear.
+  * @param color: value to set the render target.
   * @return none.
   */
   virtual
@@ -422,8 +448,9 @@ public:
   * @brief
   *  Clears the depth stencil resource.
   * @param depthStencil: depth stencil to clear, flag: new flag,
-     depth: value to clear the depth buffer with, this value will be clamped
-     between 0 and 1. stencil: value to clear the stencil buffer with.
+  * @param depth: value to clear the depth buffer with,
+  *   this value will be clamped between 0 and 1.
+  * @param stencil: value to clear the stencil buffer with.
   * @return
   */
   virtual
@@ -445,7 +472,8 @@ public:
   /**
   * @brief
   *  Set the sampler state.
-  * @param slot: slot to assign the sampler. sampler: sampler to set.
+  * @param slot: slot to assign the sampler.
+  * @param sampler: sampler to set.
   * @return none.
   */
   virtual
@@ -455,7 +483,8 @@ public:
   /**
   * @brief
   *  Creates a shadow map texture.
-  * @param width: texture width, height: texture height.
+  * @param width: texture width.
+  * @param height: texture height.
   * @return DepthStencilView.
   */
   virtual
@@ -465,7 +494,8 @@ public:
   /**
   * @brief
   *  Reads a shadow map.
-  * @param shadowDepth: shadow map to read. outDepth: Vector to save the depth values.
+  * @param shadowDepth: shadow map to read.
+  * @param outDepth: Vector to save the depth values.
   * @return true if readied successfully.
   */
   virtual
@@ -476,7 +506,8 @@ public:
   /**
   * @brief
   *  Sets the texture for the shadow map.
-  * @param uint32 slot, WeaKptr mapTexture.
+  * @param slot: slot to set the texture.
+  * @param mapTexture: shadow texture.
   * @reutn none 
   */
   virtual
@@ -486,8 +517,10 @@ public:
   /**
   * @brief
   *  Checks if a pixel is being occluded to decide to drawIndexed it or no.
-  * @param WeakPtr<DepthStencilView> shadowDepth, Vector3 worldPos,
-  *  Matrix4 shadowView, Matrix4 shadowProjection, float bias.
+  * @param shadowDepth: depth view to read the shadow map from.
+  * @param worldPos: world position of the pixel to check.
+  * @param shadowView: view matrix of the shadow camera.
+  * @param shadowProjection: projection matrix of the shadow camera.
   * @return bool
   */
   virtual
@@ -499,7 +532,8 @@ public:
   /**
   * @brief
   *  Reads the shadow map from a depth view.
-  * @param uint32 slot, WeakPtr<DepthStencil> shadow map
+  * @param slot: slot to set the texture.
+  * @param shadowDepth: depth view to read the shadow map from.
   * @return none
   */
   virtual
@@ -507,12 +541,24 @@ public:
   setShadowMapFromDepthView(uint32 slot,
                             WeakPtr<DepthStencilView> shadowDepth) override;
 
+  /**
+  * @brief
+  *  gets the API device.
+  * @param none
+  * @return none
+  */
   FORCEINLINE
   APIDevice
   getAPIDevice() const noexcept override {
     return static_cast<APIDevice>(m_device);
   }
 
+  /**
+  * @brief
+  *  Gets the API immediate context.
+  * @param none
+  * @return none
+  */
   APIContext
   getAPIImmediateContext() const noexcept override {
     return static_cast<APIContext>(m_immediateContext);

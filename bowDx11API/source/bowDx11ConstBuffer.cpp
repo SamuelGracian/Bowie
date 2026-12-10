@@ -11,4 +11,4 @@ Dx11ConstBuffer::getBuffer() {
   return m_buffer;
 }
 
-}
+}/// namespace bowEngineSDK

@@ -1,3 +1,12 @@
+/************************************************************************/
+/**
+ * @file bowDx11Texture2D.h
+ * @author Samuel G
+ * @date 25/10/2026
+ * @brief
+ * Dx11 implementation for 2D texture.
+ */
+ /*************************************************************************/
 #pragma once
 
 #include "bowTexture2D.h"
@@ -9,10 +18,10 @@ class Dx11Texture2D : public Texture2D
 {
  public:
 
-   /*
-   * @brief
-   *  Default constructor, sets pointer members as nullptr.
-   */
+  /*
+  * @brief
+  *  Default constructor, sets pointer members as nullptr.
+  */
   Dx11Texture2D()
    : texture(nullptr),
     textureView(nullptr)

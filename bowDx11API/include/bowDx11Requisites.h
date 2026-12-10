@@ -1,3 +1,12 @@
+/************************************************************************/
+/**
+ * @file bowDx11Requisites.h
+ * @author Samuel G
+ * @date 18/10/2026
+ * @brief
+ * Header file containing all the requisites for the bowDx11API module.
+ */
+ /*************************************************************************/
 #pragma once 
 
 #include <d3d11.h>

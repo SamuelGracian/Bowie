@@ -1,3 +1,13 @@
+/************************************************************************/
+/*
+ * @file bowDx11ViewPort.h
+ * @author Samuel G
+ * @date 10/10/2026
+ * @brief
+ * Dx11 implementation for viewport.
+ */
+ /*************************************************************************/
+
 #pragma once
 #include "bowViewPort.h"
 #include "bowDx11Requisites.h"
@@ -7,6 +17,11 @@ namespace bowEngineSDK
 class Dx11ViewPort :public ViewPort
 {
  public:
+
+   /**
+   * @brief
+   *  Default constructor, sets the viewport as Dx11 default.
+   */
   Dx11ViewPort(float _width, float _height,
                float _minDepth, float _maxDepth,
                float _topLeftX, float _topLeftY)
