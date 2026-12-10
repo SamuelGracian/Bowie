@@ -16,7 +16,7 @@ class BOW_UTILITIES_EXPORT PlatformMath
 {
 public:
   /*
-  * @brief Default contructor for platformMath
+  * @brief Default constructor for platformMath
   */
   PlatformMath() = default;
 
@@ -28,7 +28,7 @@ public:
   /**
    * @brief Calculates the cosine of an angle
    * @param Angle, The angle is in radians
-   * @return The cousine of an angle
+   * @return The cousin of an angle
   */
   static float
   cos(float angleInRadians);
@@ -60,7 +60,7 @@ public:
 
   /*
   * @brief
-  *  Computes the squr root of a given number, to keep it int uses.
+  *  Computes the sqr root of a given number, to keep it int uses.
   *  THIS FUNCTION IS NOT PRECISE, DO EXPECT LOSING DATA.
   * @param INT
   * @return INT
@@ -72,7 +72,7 @@ public:
    /**
     * @brief inverse square root of a value
     * @param value, value to compute
-    * @return float, The inverse square root of a vlue.
+    * @return float, The inverse square root of a value.
    */
   static float 
   invSqrt (float value);
@@ -94,7 +94,7 @@ public:
   atan(float angleInRadians);
 
   /**
-  * @brief Computes the arcsin of an angle.
+  * @brief Computes the arc sin of an angle.
   * @param Angle in radians, Only takes values between -1 and 1.
   * @return The Arc sin of an angle.
   */
@@ -105,7 +105,7 @@ public:
   * @brief Computes the linear interpolation between A and B, if the parameter T
   * is inside [ 0,1 ] (the linear interpolation otherwise) the result of a+t(b-a)
   * with accounting for floating point calculation imprecision.
-  * @param A,B,T floating point or interger values;
+  * @param A,B,T floating point or integer values;
   * @return A+T(B-A)
   */
   static float
@@ -113,7 +113,8 @@ public:
 
   /**
   * @brief  Clamps a variable to a given range
-  * @param valueA, the value to clamp, minValue, maxValue the boundries to clamp A to
+  * @param valueA, the value to clamp, minValue,
+        maxValue the boundaries to clamp A to
   * @return, reference to minValue if A is less than minValue,
   * reference to maxValue if maxValue is less than A, otherwise reference to A
   */
@@ -140,4 +141,4 @@ public:
   */
   static const float KINDA_SMALL_NUMBER;
 };
-}
+}///namespace bowEngineSDK

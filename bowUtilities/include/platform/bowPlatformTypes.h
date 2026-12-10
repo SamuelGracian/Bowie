@@ -23,4 +23,4 @@ namespace bowEngineSDK
 
   using TYPE_OF_NULL = int32;
   using SIZE_T = std::size_t;
-}
+}///namespace bowEngineSDK

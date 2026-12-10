@@ -30,7 +30,7 @@ public:
 
   /*
   * @brief
-  *  Cosntructor with given values.
+  *  Constructor with given values.
   * @param VECTOR3&, FLOAT
   */
   Sphere(const Vector3& centerPoint, float _radius);
@@ -38,7 +38,7 @@ public:
   /*
   * @brief
   *  Constructor with given values, builds the vector from scratch
-  *  using the params to build it.
+  *  using the parameters to build it.
   * @param FLOAT, FLOAT, FLOAT, FLOAT, FLOAT
   *  The first float values are the center coordinates.
   */
@@ -59,4 +59,4 @@ public:
 
 };
 
-}
+}///namespace bowEngineSDK

@@ -25,7 +25,7 @@ public:
   /*
   * @brief
   *  Axis Align Box Default constructor.
-  * @param NONE
+  * @param none
   */
   AAB() = default;
 
@@ -46,7 +46,7 @@ public:
   /*
   * @brief
   *  Default constructor.
-  * @param NONE.
+  * @param none.
   */
   ~AAB() = default;
 
@@ -57,7 +57,7 @@ public:
   /*
   * @brief
   *  Gets the center point of the cube.
-  * @param NONE
+  * @param none
   * @return VECTOR3
   *  Returns a vector representing the center of the cube.
   */
@@ -67,7 +67,7 @@ public:
   /*
   * @brief
   *  Get the size of the cube
-  * @param NONE
+  * @param none
   * @return VECTOR3
   *  Returns a vector where every value represents the size in each axis.
   */
@@ -79,7 +79,7 @@ public:
   *  Moves the box to another location.
   * @param VECTOR3&
   *  Position to move the box to 
-  * @return NONE
+  * @return none
   */
   void
   moveTo(const Vector3& position);
@@ -95,4 +95,4 @@ public:
   Vector3 maxPoint;
 
 };
-}
+}///namespace bowEngineSDK

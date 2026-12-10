@@ -21,7 +21,7 @@ public:
 
   /*
   * @Brief
-  * Default connstructor.
+  * Default constructor.
   */
   Vector4() = default;
 
@@ -33,7 +33,7 @@ public:
 
   /*
   * @brief
-  *  Constructor fom a vector 2.
+  *  Constructor from a vector 2.
   //*/
   //Vector4(Vector4&,float Z, float W);
 
@@ -45,13 +45,13 @@ public:
 
   /*
   * @brief
-  *  Constructor from an arrray.
+  *  Constructor from an array.
   */
   explicit Vector4(const float values[4]);
 
   /*
   * @brief
-  *  Default destrctor.
+  *  Default destructor.
   */
   ~Vector4() = default;
 
@@ -61,7 +61,7 @@ public:
 
   /*
   * brief
-  *  Calculathes the dot product between two vectors.
+  *  Calculates the dot product between two vectors.
   * @param CONST VECTOR4
   * @return FLOAT
   *  The scalar result from the dot product.
@@ -71,7 +71,7 @@ public:
 
   /*
   * @brief
-  *  Calculates the cross product beteen two vectors.
+  *  Calculates the cross product between two vectors.
   * @param CONST VECTOR4
   * @return VECTOR4
   *  A Vector4 containing the 3D cross product with w set to zero.
@@ -84,17 +84,17 @@ public:
   *  Calculates the magnitude of the vector.
   * @param NONE
   * @return
-  *  The amgnitude of the vector.
+  *  The magnitude of the vector.
   */
   float
   magnitude() const;
 
   /*
   * @brief
-  *  Calculates the square magniude of the vector.
+  *  Calculates the square magnitude of the vector.
   * @param NONE
   * @return
-  *  REturns the square mgnitude of the vector.
+  *  Returns the square magnitude of the vector.
   */
   float
   sqrMagnitude() const;
@@ -111,7 +111,7 @@ public:
 
   /*
   * @brief
-  *  Calculates the square distance betweeen two vectors.
+  *  Calculates the square distance between two vectors.
   * @param CONST VECTOR4
   * @return
   *  The distance between two vectors.
@@ -139,7 +139,7 @@ public:
 
   /*
   * @brief
-  *  Substracts the value in the vector for a given value.
+  *  Subtracts the value in the vector for a given value.
   * @param Const Vector4
   * @return Vector4&
   */
@@ -175,10 +175,10 @@ public:
 
   /*
   * @brief
-  *  Makes the substraction between a value and the values in the vector.
+  *  Makes the subtraction between a value and the values in the vector.
   * @param Vector4
   * @return Vector4&
-  *  Returns a pointer to a substracted vector.
+  *  Returns a pointer to a subtracted vector.
   */
   FORCEINLINE Vector4
   operator-(const Vector4& value) const noexcept;
@@ -195,7 +195,7 @@ public:
 
   /*
   * @brief
-  *  Divides the values in a vector vector
+  *  Divides the values in a vector.
   * @param float
   *  Scalar to divide the vector to.
   * @return Vector4
@@ -299,4 +299,4 @@ FORCEINLINE bool
 Vector4::operator!=(const Vector4& vector) const noexcept {
   return x != vector.x || y != vector.y;
 }
-}
+}///namespace bowEngineSDK

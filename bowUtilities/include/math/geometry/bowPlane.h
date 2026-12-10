@@ -28,7 +28,7 @@ public:
 
   /**
   * @brief
-  *  Constuctor from a vector 4.
+  *  Constructor from a vector 4.
   */
   explicit Plane(const Vector4& vector);
 
@@ -70,9 +70,10 @@ public:
   * @brief
   *  Calculates the distance between this plane and a given point.
   * @param VECTOR3&
-  *  point to calculate the dstance to.
+  *  point to calculate the distance to.
   * @return FLOAT
-  *  If >0: the point is in front of the plane. < 0: the point is begind the plane
+  *  If >0: the point is in front of the plane.
+      < 0: the point is behind the plane
   *  ==0: The point collides with the plane.
   */
   float
@@ -84,4 +85,4 @@ public:
 
   float w;
 };
-}
+}///namespace bowEngineSDK

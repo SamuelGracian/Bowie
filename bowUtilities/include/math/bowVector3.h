@@ -58,8 +58,7 @@ public:
   /*
   * @brief
   *  Calculates the dor product from 2 vectors.
-  * @param
-  *  Vector3
+  * @param vector: vector to calculate the dot product with.
   * @return float
   *  The dot product from 2 vectors.
   */
@@ -69,7 +68,7 @@ public:
   /*
   * @brief
   * Calculates the cross product from 2 given vectors.
-  * @param Vector3
+  * @param vector: vector to calculate the cross product with.
   * @return float
   * Returns the cross product from 2 vectors.
   */
@@ -79,7 +78,7 @@ public:
   /*
   * @brief
   *  Calculates the magnitude from this vector.
-  * @param NONE
+  * @param none.
   * @return float
   *  Return the magnitude from this vector.
   */
@@ -88,8 +87,9 @@ public:
 
   /*
   * @brief
-  * @param NONE
-  * @return float
+  *  Calculate the sqr magnitude of the vector.
+  * @param none
+  * @return Sqr magnitude of this vector.
   */
   float
   sqrMagnitude() const;
@@ -97,7 +97,7 @@ public:
   /*
   * @brief
   *  Calculates the distance between this and another vector.
-  * @para Vector3
+  * @param vector: vector to calculate the distance with.
   * @return float
   * Returns the distance in float values.
   */
@@ -106,7 +106,8 @@ public:
 
   /*
   * @brief
-  * @param Vector3
+  *  Calculates the sqr distance of 2 vectors.
+  * @param vector: to calculate the sqr distance to.
   * @return Float
   */
   float
@@ -115,7 +116,7 @@ public:
   /*
   * @brief
   *  Normalize this vector.
-  * @param NONE
+  * @param none
   * @return vector3
   *  Returns this vector as a new one but normalized.
   */
@@ -138,7 +139,7 @@ public:
 
   /*
   * @brief
-  *  Substracts the value in the vector for a given value.
+  *  Subtracts the value in the vector for a given value.
   * @param Const Vector3
   * @return Vector3&
   */
@@ -311,4 +312,4 @@ Vector3::operator!=(const Vector3& vector) const noexcept {
   return x != vector.x || y != vector.y || z != vector.z;
 }
 
-}
+}///namespace bowEngineSDK

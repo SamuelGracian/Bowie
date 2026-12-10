@@ -54,7 +54,7 @@ public:
   *  Calculates the dot product with another vector.
   * @param const Vector2Int&
   * @return
-  *  Returns the dot product claculates with another vector.
+  *  Returns the dot product calculates with another vector.
   */
   int32
   dot(const Vector2Int& vector) const;
@@ -71,7 +71,7 @@ public:
 
   /*
   * @brief
-  *  Calculates the magnitude (lenght of the vector).
+  *  Calculates the magnitude (length of the vector).
   * @param NONE
   * @return int32
   *  The lenght of the vector.
@@ -81,10 +81,10 @@ public:
 
   /*
   * @brief
-  *  Calculates the square magnitude (lengh) of this vector.
+  *  Calculates the square magnitude (length) of this vector.
   * @param NONE
   * @return
-  *  The lenght of the vector.
+  *  The length of the vector.
   */
   int32
   sqrMagnitude() const;
@@ -102,7 +102,7 @@ public:
   /*
   * @brief
   *  Calculates the distance between two vectors without using sqr.
-  * @param cosnt Vector2Int
+  * @param vector: vector to calculate the distance with.
   * @return INT
   *  Returns the raw distance between two vectors.
   */
@@ -111,8 +111,8 @@ public:
 
   /*
   * @brief
-  *  Normalize this vecctor
-  * @param NONE
+  *  Normalize this vector
+  * @param none.
   * @return
   *  Returns a new normalize vector2 (This new vectors are float, its values)
   */
@@ -133,7 +133,7 @@ public:
   /*
   * @brief
   *  Makes an addition to the values of the vector with a given value.
-  * @param cons vector2
+  * @param vector: to make the addition with.
   * @return Vector2&
   */
   FORCEINLINE Vector2Int&
@@ -142,9 +142,9 @@ public:
 
   /*
   * @brief
-  *  Substracts the value in the vector for a given value.
-  * @param Const Vector2Int
-  * @return Vector2Int&
+  *  Subtracts the value in the vector for a given value.
+  * @param vector to make the subtraction with.
+  * @return new vector2
   */
   FORCEINLINE Vector2Int&
   operator-=(const Vector2Int& vector) noexcept;
@@ -152,7 +152,7 @@ public:
   /*
   * @brief
   *  Multiplies the vector for a given value.
-  * @param INT
+  * @param scalar: value to multiply the vector to.
   * @return Vector2&
   */
   FORCEINLINE Vector2Int&
@@ -160,7 +160,7 @@ public:
 
   /*
   * @brief
-  * @param INT
+  * @param scalar: value to divide the vector to.
   * @return Vector2&
   */
   FORCEINLINE Vector2Int&
@@ -169,27 +169,27 @@ public:
   /*
   * @brief
   *  Makes the addition between a value and the values in the vector.
-  * @param Vector2Int
+  * @param vector: to make the addition with.
   * @return Vector2Int&
   *  Returns the
   */
   FORCEINLINE Vector2Int
-  operator+(const Vector2Int& value) const noexcept;
+  operator+(const Vector2Int& vector) const noexcept;
 
   /*
   * @brief
-  *  Makes the substraction between a value and the values in the vector.
-  * @param Vector2Int
+  *  Makes the subtraction between a value and the values in the vector.
+  * @param vector: vector to make the subtraction with.
   * @return Vector2Int&
-  *  Returns a pointer to a substracted vector.
+  *  Returns a pointer to a subtracted vector.
   */
   FORCEINLINE Vector2Int
-  operator-(const Vector2Int& value) const noexcept;
+  operator-(const Vector2Int& vector) const noexcept;
 
   /*
   * @brief
   *  Multiplies the values of this for the scalar.
-  * @param INT
+  * @param scalar: value used to multiply each vector component.
   * @return Vector2Int&
   *  Returns pointer to this as a multiplied vector.
   */
@@ -198,8 +198,8 @@ public:
 
   /*
   * @brief
-  *  Divides the values in a vector vector
-  * @param INT.
+  *  Divides the values in a vector.
+  * @param scalar: value used to divide each vector component.
   *  Scalar to divide the vector to.
   * @return Vector2Int
   */
@@ -209,17 +209,17 @@ public:
   /*
   * @brief
   *  Checks if all the values in the vectors are the same.
-  * @param Vector2Int
+  * @param vector: vector that will be compared to this.
   * @return bool
   *  Returns true if both values are the same.
   */
   FORCEINLINE bool
-  operator==(const Vector2Int& value) const noexcept;
+  operator==(const Vector2Int& vector) const noexcept;
 
   /*
   * @brief
   *  Checks if any of the values inside a vector are different to this.
-  * @param Vector2Int&
+  * @param vector: that will be used to check if its different from each other.
   * @return true
   *  Returns true if any of the values are different.
   */
@@ -288,4 +288,4 @@ Vector2Int::operator!=(const Vector2Int& vector) const noexcept {
   return x != vector.x || y != vector.y;
 }
 
-}
+}///namespace bowEngineSDK

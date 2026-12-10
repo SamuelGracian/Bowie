@@ -75,27 +75,27 @@ public:
 
   /*
   * @brief
-  *  Calculates the magnitude (lenght of the vector).
+  *  Calculates the magnitude (length of the vector).
   * @param NONE
   * @return float
-  *  The lenght of the vector.
+  *  The length of the vector.
   */
   float
   magnitude() const;
 
   /*
   * @brief
-  *  Calculates the square magnitude (lengh) of this vector.
+  *  Calculates the square magnitude (length) of this vector.
   * @param NONE
   * @return float
-  *  The square lenght of this vector.
+  *  The square length of this vector.
   */
   float
   sqrMagnitude() const;
 
   /*
   * @brief
-  *  Calculates the diatance between two vectors.
+  *  Calculates the distance between two vectors.
   * @param Vector2
   *  The vector to calculate the distance with.
   * @return float
@@ -106,7 +106,7 @@ public:
 
   /*
   * @brief
-  *  Calculates the square distence betweeen 2 vectors without using sqrt.
+  *  Calculates the square distance between 2 vectors without using sqrt.
   * @param Vector2
   *  The vector to calculate the square distance to.
   * @return float
@@ -140,7 +140,7 @@ public:
 
   /*
   * @brief
-  *  Substracts the value in the vector for a given value.
+  *  Subtracts the value in the vector for a given value.
   * @param Const Vector2
   * @return Vector2&
   */
@@ -176,10 +176,10 @@ public:
 
   /*
   * @brief
-  *  Makes the substraction between a value and the values in the vector.
+  *  Makes the subtraction between a value and the values in the vector.
   * @param Vector2
   * @return Vector2&
-  *  Returns a pointer to a substracted vector.
+  *  Returns a pointer to a subtracted vector.
   */
   FORCEINLINE Vector2
   operator-(Vector2& value) const noexcept;
@@ -196,7 +196,7 @@ public:
 
   /*
   * @brief
-  *  Divides the values in a vector vector
+  *  Divides the values in a vector.
   * @param float
   *  Scalar to divide the vector to.
   * @return Vector2

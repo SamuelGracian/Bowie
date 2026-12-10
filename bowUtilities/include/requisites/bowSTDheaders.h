@@ -51,4 +51,4 @@ namespace bowEngineSDK
   using WString = std::wstring;
   using StringStream = std::stringstream;
   
-}
+}///namespace bowEngineSDK

@@ -82,8 +82,9 @@ public:
 
   /**
   * @brief
+  *  Calculates the determinant of the matrix.
   * @param none
-  * @return
+  * @return float
   */
   NODISCARD float
   getDeterminant() const;

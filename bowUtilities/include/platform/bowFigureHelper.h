@@ -24,18 +24,18 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  Sphere and sphere override
   * @param CONST SPHERE, CONST SPHERE
   * @return BOOL
-  *  Returns true if theres an intersection between the spheres.
+  *  Returns true if there's an intersection between the spheres.
   */
   static bool
   sphereVsSphere(const Sphere& sphere1, const Sphere& sphere2);
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  sphere and point override
   * @param CONST SPHERE, CONST POINT
   * @return BOOL
@@ -45,7 +45,7 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  Sphere and plane override
   * @param CONST SPHERE, CONST PLANE
   * @return BOOL
@@ -55,8 +55,8 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
-  *  Sphere nad AAB oveerride
+  *  Checks if there's any intersection between two shapes.
+  *  Sphere and AAB override
   * @param CONST SPHERE, CONST AAB
   * @return BOOL
   */
@@ -65,7 +65,7 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  Plane and plane override
   * @param CONST PLANE, CONST PLANE
   * @return
@@ -75,18 +75,18 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  Plane and point
   * @param CONST PLANE, CONST VECTOR3
   * @return BOOL
-  *  Returns true if theres an intersection between the plane and the point.
+  *  Returns true if there's an intersection between the plane and the point.
   */
   static bool
   planeVsPoint(const Plane& plane, const Vector3& point);
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  AAB and plane override.
   * @param CONST BOX, CONST PLANE.
   * @return BOOL
@@ -96,7 +96,7 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  AAB and AAB override
   * @param AAB&, AAB&
   * @return BOOL
@@ -106,7 +106,7 @@ public:
 
   /*
   * @brief
-  *  Checks if theres any intersection betweeen two shapes.
+  *  Checks if there's any intersection between two shapes.
   *  AAB and point override
   * @param CONST AAB, CONST VECTOR3
   * @return BOOL
