@@ -102,7 +102,7 @@ public:
 
   /**
   * @brief
-  *  Transform a vector3, ignoring the translation from the matrix. 
+  *  TransformComponent a vector3, ignoring the translation from the matrix. 
   * @param vector: vector to be used to apply the transformation.
   * @return 
   *  Returns a transformed vector4 without the translation from the matrix.

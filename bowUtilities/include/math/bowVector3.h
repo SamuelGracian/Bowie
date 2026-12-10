@@ -39,7 +39,7 @@ public:
 
   /*
   * @brief
-  *  Cosntructor from Vector2.
+  *  Constructor from Vector2.
   */
   Vector3(const Vector2& vector, float Z);
 
@@ -225,6 +225,8 @@ public:
   FORCEINLINE bool
   operator!=(const Vector3& vector) const noexcept;
 
+  static const Vector3 ZERO;
+  static const Vector3 UP;
 
   float x;
   float y;
