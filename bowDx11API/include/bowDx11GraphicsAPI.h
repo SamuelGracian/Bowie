@@ -508,14 +508,14 @@ public:
                             WeakPtr<DepthStencilView> shadowDepth) override;
 
   FORCEINLINE
-  ID3D11Device*
-  getDevice()const noexcept {
-    return m_device;
+  APIDevice
+  getAPIDevice() const noexcept override {
+    return static_cast<APIDevice>(m_device);
   }
 
-  ID3D11DeviceContext*
-  getImmediateContext()const noexcept {
-    return m_immediateContext;
+  APIContext
+  getAPIImmediateContext() const noexcept override {
+    return static_cast<APIContext>(m_immediateContext);
   }
 
 private:

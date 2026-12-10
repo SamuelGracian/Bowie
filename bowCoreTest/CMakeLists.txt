@@ -34,12 +34,10 @@ set_engine_defaults(bowCoreTest)
 target_include_directories(bowCoreTest PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/IMGUI
     ${CMAKE_CURRENT_SOURCE_DIR}/IMGUI/backends
-    ${CMAKE_CURRENT_SOURCE_DIR}/bowDx11API/include
 )
 
 target_link_libraries(bowCoreTest PRIVATE
     bowCore
-    bowDx11API
     d3d11
     dxgi
     user32
