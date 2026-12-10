@@ -507,7 +507,16 @@ public:
   setShadowMapFromDepthView(uint32 slot,
                             WeakPtr<DepthStencilView> shadowDepth) override;
 
-  
+  FORCEINLINE
+  APIDevice
+  getAPIDevice() const noexcept override {
+    return static_cast<APIDevice>(m_device);
+  }
+
+  APIContext
+  getAPIImmediateContext() const noexcept override {
+    return static_cast<APIContext>(m_immediateContext);
+  }
 
 private:
 
