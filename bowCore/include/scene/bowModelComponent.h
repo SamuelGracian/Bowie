@@ -1,3 +1,13 @@
+/************************************************************************/
+/**
+ * @file bowModelComponent.h
+ * @author Samuel G
+ * @date 05/12/2026
+ * @brief
+ * Class containing the model component
+ */
+ /*************************************************************************/
+
 #pragma once 
 
 #include "bowComponent.h"
@@ -42,18 +52,36 @@ class BOW_CORE_EXPORT ModelComponent : public Component
   SPtr<Model3D>
   getModel() const;
 
+  /**
+  * @brief
+  *  Get the vertex of the model.
+  * @param none.
+  * @return SPtr<ModelVertex>: shared pointer to the model vertex.
+  */
   FORCEINLINE
   Vector<ModelVertex>
   getModelVertex() const {
     return m_model->getVertices();
   }
 
+  /**
+  * @brief
+  *  Get the index buffer of the model.
+  * @param none.
+  * @return SPtr<IndexBuffer>: shared pointer to the index buffer.
+  */
   FORCEINLINE
   SPtr<IndexBuffer>
   getIndexBuffer()const {
     return m_model->getIndexBuffer();
   }
 
+  /**
+  * @brief
+  *  Get the vertex buffer of the model.
+  * @param none.
+  * @return SPtr<VertexBuffer>: shared pointer to the vertex buffer.
+  */
   FORCEINLINE
   SPtr<VertexBuffer>
   getVertexBuffer() {

@@ -395,17 +395,21 @@ int main() {
   }
 
   /// DEFAULT TEXTURES
-  SPtr<Texture2D>defaultNormalTexture = grapi.createTexture2DWithImageData(neutralNormal,
-                                                                           1,
-                                                                           1);
-
-  SPtr<Texture2D>defaultSpecularTexture = grapi.createTexture2DWithImageData(whitePixel,
-                                                                             1,
                                                                              1);
+  SPtr<Texture2D>defaultNormalTexture =
+    grapi.createTexture2DWithImageData(neutralNormal,
+                                       1,
+                                       1);
 
-  SPtr<Texture2D>defaultAlbedoTexture = grapi.createTexture2DWithImageData(whitePixel,
-                                                                           1,
-                                                                           1);
+  SPtr<Texture2D>defaultSpecularTexture =
+    grapi.createTexture2DWithImageData(whitePixel,
+                                      1,
+                                      1);
+
+  SPtr<Texture2D>defaultAlbedoTexture =
+    grapi.createTexture2DWithImageData(whitePixel,
+                                       1,
+                                       1);
 
   /// ------------------------------------------------------------------------- SCENE
   SceneManager::startUp();

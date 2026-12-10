@@ -1,3 +1,13 @@
+/************************************************************************/
+/**
+ * @file bowScene.h
+ * @author Samuel G
+ * @date 06/12/2026
+ * @brief
+ * Class containing the scene object, which is the base of the scene graph.
+ */
+ /*************************************************************************/
+
 #pragma once
 
 #include "bowCoreRequisites.h"
@@ -11,10 +21,28 @@ class BOW_CORE_EXPORT Scene
 {
  public:
 
+  /**
+  * @brief
+  *  Default constructor.
+  */
   Scene() = default;
+
+  /**
+  * @brief
+  *  Default destructor.
+  */
   ~Scene() = default;
 
+  /**
+  * @brief
+  *  Scene copy constructor and assignment operator are deleted to prevent copying.
+  */
   Scene(const Scene&) = delete;
+
+  /*
+  * @brief
+  *  Operator* is deleted to prevent copying.
+  */
   Scene& operator*(const Scene&) = delete;
 
   /**
@@ -38,9 +66,14 @@ class BOW_CORE_EXPORT Scene
     return m_rootActors;
   }
 
+  /**
+  * @brief
+  *  Update all the actors on the scene.
+  * @param deltaTime: time since last update.
+  * @return none
+  */
   void
   update(float deltaTime);
-
 
   /*
   * @brief
@@ -64,6 +97,14 @@ class BOW_CORE_EXPORT Scene
 
  private:
 
+  /**
+  * @brief
+  *  Loop through the actor and its children to find,
+  *   all actors with a specific component type.
+  * @param actor: actor to check for the component type.
+  * @param result: vector to store the actors with the component type.
+  * @return none
+  */
   template<typename ComponentType>
   void
   collectActorsWithComponent(const SPtr<Actor>& actor,
