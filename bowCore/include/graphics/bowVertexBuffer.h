@@ -17,20 +17,20 @@ class VertexBuffer : public BaseBuffer
 {
  public:
 
-   /**
-   * @brief
-   *  Default constructor.
-   */
-   VertexBuffer(uint32 _byteWidth)
-     : BaseBuffer(_byteWidth)
-   {
-     BOW_ASSERT(m_byteWidth != 0);
-   }
-
-   /**
-   * @brief
-   *  Default destructor.
-   */
-   ~VertexBuffer() = default;
+  /**
+  * @brief
+  *  Default constructor.
+  */
+  VertexBuffer(uint32 _byteWidth)
+    : BaseBuffer(_byteWidth)
+  {
+    BOW_ASSERT(m_byteWidth != 0);
+  }
+  
+  /**
+  * @brief
+  *  Default destructor.
+  */
+  ~VertexBuffer() = default;
 };
 }/// name space bowEngineSDK

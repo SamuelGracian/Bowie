@@ -18,21 +18,19 @@ class ConstBuffer : public BaseBuffer
 {
  public:
 
-   /*
-   * @brief
-   *  Default constructor.
-   */
-   ConstBuffer(uint32 _byteWidth)
-     : BaseBuffer(_byteWidth)
-   {
-   }
+  /*
+  * @brief
+  *  Default constructor.
+  */
+  ConstBuffer(uint32 _byteWidth)
+    : BaseBuffer(_byteWidth)
+  {
+  }
 
-   /*
-   * @brief
-   *  Default destructor.
-   */
-   ~ConstBuffer() = default;
-
+  /*
+  * @brief
+  *  Default destructor.
+  */
+  ~ConstBuffer() = default;
 };
-
 }/// name space bowwEngineSDK

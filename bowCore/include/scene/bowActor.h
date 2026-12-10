@@ -1,3 +1,13 @@
+/************************************************************************/
+/**
+ * @file bowActor.h
+ * @author Samuel G
+ * @date 01/12/2026
+ * @brief
+ * Class containing the actor object, which is the base of the scene graph.
+ */
+ /*************************************************************************/
+
 #pragma once 
 
 #include "bowCoreRequisites.h"
@@ -29,18 +39,36 @@ public:
   Matrix4
   getTransformMatrix() const;
 
+  /**
+  * @brief
+  *  Get the position of the actor.
+  * @param none
+  * @return Vector3.
+  */
   BOW_CORE_EXPORT
   Vector3
   getPosition() const {
     return m_transform.getPosition();
   }
 
+  /*
+  * @brief
+  *  Gets the actor's scale.
+  * @param none
+  * @return Vector3
+  */
   BOW_CORE_EXPORT
   Vector3
   getScale()const {
     return m_transform.getScale();
   }
 
+  /**
+  * @brief
+  *  Gets the world transform of the actor as a matrix.
+  * @param none
+  * @return Matrix4
+  */
   BOW_CORE_EXPORT
   Matrix4
   getWorldTransformAsMatrix() const;
@@ -137,9 +165,22 @@ public:
     return nullptr;
   }
 
+  /*
+  * @brief
+  *  Updates the actor and its components.
+  * @param deltaTime: time since last update.
+  * @return none
+  */
   void
   update(float deltaTime);
 
+  /**
+  * @brief
+  *  Marks the actor as dirty,
+  *   so the world transform will be updated in the next update.
+  * @param none
+  * @return none
+  */
   void
   markDirty();
 

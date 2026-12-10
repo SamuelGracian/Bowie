@@ -13,21 +13,20 @@
 
 namespace bowEngineSDK
 {
-  class DepthStencilView
-  {
-  public:
-    /**
-    * @brief
-    *  Default constructor.
-    */
-    DepthStencilView() = default;
+class DepthStencilView
+{
+ public:
+  /**
+  * @brief
+  *  Default constructor.
+  */
+  DepthStencilView() = default;
 
-    /**
-    * @brief
-    *  Default destructor
-    */
-    virtual
-    ~DepthStencilView() = default;
-  };
-  
+  /**
+  * @brief
+  *  Default destructor
+  */
+  virtual
+  ~DepthStencilView() = default;
+};  
 }/// name space bowEngineSDK

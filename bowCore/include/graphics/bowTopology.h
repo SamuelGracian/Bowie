@@ -19,11 +19,11 @@ class Topology
 
  public:
 
-   /**
-   * @brief
-   * Default constructor.
-   *  None topology type set as default.
-   */
+  /**
+  * @brief
+  * Default constructor.
+  *  None topology type set as default.
+  */
   Topology() 
     : m_type (TOPOLOGY_TYPE::kNone)
   {}
@@ -54,6 +54,5 @@ class Topology
 
  protected:
   TOPOLOGY_TYPE::E m_type;
-
 };
 }/// name space bowEngineSDKs

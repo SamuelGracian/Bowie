@@ -30,8 +30,16 @@ class BOW_CORE_EXPORT DisplaySurface
   */
   DisplaySurface() = default;
 
+  /**
+  * @brief
+  *  copy constructor deleted, to avoid copying the window handler.
+  */
   DisplaySurface(const DisplaySurface&) = delete;
 
+  /*
+  * @brief
+  *  Operator= deleted, to avoid copying the window handler.
+  */
   DisplaySurface
   operator=(const DisplaySurface&) = delete;
 
@@ -51,24 +59,68 @@ class BOW_CORE_EXPORT DisplaySurface
   */
   ~DisplaySurface() ;
 
+  /**
+  * @brief
+  *  Initializes the window with the given parameters.
+  * @param width: window width.
+  * @param height: window height.
+  * @param windowName: window name.
+  * @return bool
+  */
   bool
   init(int32 _width, int32 _height, const String& windowName);
 
+  /**
+  * @brief
+  *  Processes the messages of the window.
+  * @param none
+  * @return bool.
+  */
   bool
   processMessages();
 
+  /**
+  * @brief
+  *  Get the height of the window.
+  * @param none
+  * @return int32
+  */
   FORCEINLINE int32
   getHeight() const { return m_height; }
 
+  /**
+  * @breif
+  * Get the width of the window.
+  * @param none
+  * @return int32
+  */
   FORCEINLINE int32
   getWidth() const { return m_width; }
 
+  /**
+  * @brief
+  *  Get the client width of the window.
+  * @param none
+  * @return int32.
+  */
   FORCEINLINE int32
   getClientWidth()  const { return m_clientWidth; }
 
+  /**
+  * @brief
+  * Gets the client height of the window.
+  * @param none
+  * @return int32
+  */
   FORCEINLINE int32
   getClientHeight() const { return m_clientHeight; }
 
+  /**
+  * @brief
+  *  Get the window handler.
+  * @param none
+  * @return DisplaySurfaceHandler
+  */
   FORCEINLINE DisplaySurfaceHandler
   getHandle() const { return m_handler; }
 

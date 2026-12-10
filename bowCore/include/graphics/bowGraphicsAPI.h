@@ -54,7 +54,7 @@ public:
   /**
   * @brief
   *  Initialize the graphics api.
-  * @param WeakPtr<DisplaySurface>
+  * @param widnowHandler: pointer to the window.
   * @return none
   */
   virtual bool 
@@ -63,8 +63,8 @@ public:
   /**
   * @brief
   *  Renders an indexed geometry.
-  * @param vertex Count, number of vertex to render,
-     startVertexLocation start of the indexes to drawIndexed.
+  * @param vertexCount: number of vertex to render.
+  * @param startVertexLocation: start of the indexes to drawIndexed.
   * @return
   */
   virtual void
@@ -85,6 +85,7 @@ public:
   * @brief
   *  Creates the swap chain.
   * @param handle: Pointer to the window
+  * @param format: texture format for the swap chain.
   * @return SharedPtr SwapChain
   */
   virtual SPtr<SwapChain>
@@ -97,7 +98,6 @@ public:
   * @brief
   *  Creates a constant buffer
   * @param byteWidth: byte width of the buffer,
-     slot: slot to assign the buffer to.
   * @return Const buffer object.
   */
   virtual SPtr<ConstBuffer> 
@@ -107,7 +107,7 @@ public:
   * @brief
   *  Creates an indexBuffer.
   * @param byteWidth: byte width of the buffer,
-     data: pointer to the data to the buffer.
+  * @param data: pointer to the data to the buffer.
   * @return SharedPtr<IndeXBuffer>
   */
   virtual SPtr<IndexBuffer>
@@ -116,7 +116,8 @@ public:
   /**
   * @brief
   *  Creates a vertex buffer.
-  * @param byteWidth: Buffer byte width, pointer to the vertices.
+  * @param byteWidth: Buffer byte width.
+  * @param vertices: pointer to the vertices.
   * @return SharedPtr<VertexBuffer>
   */
   virtual SPtr<VertexBuffer>
@@ -127,6 +128,8 @@ public:
   * @brief
   *  Sets the const buffer in the immediate context.
   * @param buffer: const buffer to set.
+  * @param slot: shader register slot to set the buffer.
+  * @param stages: shader stages to set the buffer.
   * @retun none
   */
   virtual void
@@ -146,9 +149,9 @@ public:
   * @brief
   *  Sets the vertex buffer in the immediate context.
   * @param buffer: buffer to set in the immediate context,
-     stride: size (in bytes) of the elements that are to be used from that vertex buffer,
-     offset: number of bytes between the first element of a vertex buffer and 
-     the first element to be used.
+  * @param stride: size (in bytes) of the elements that are to be used from that vertex buffer,
+  * @param offset: number of bytes between the first element of a vertex buffer and 
+  *       the first element to be used.
   * @return none
   */
   virtual void
@@ -158,8 +161,9 @@ public:
   /**
   * @brief
   * Updates the const buffer's data.
-  * @param buffer: buffer to update, byteWitdh: byteWidth of the buffer,
-     data: new data to update the buffer.
+  * @param buffer: buffer to update.
+  * @param byteWitdh: byteWidth of the buffer,
+  * @param data: new data to update the buffer.
   * @return none
   */
   virtual void
@@ -171,7 +175,7 @@ public:
   /**
   * @brief
   *  Sets the topology to the immediate context.
-  * @param topology: topology to set.
+  * @param type: topology type to set.
   * @return none
   */
   virtual void
@@ -182,7 +186,9 @@ public:
   /**
   * @brief
   *  Creates a Depth Stencil view.
-  * @param width: texture width, height: texture height, format: texture format.
+  * @param width: texture width.
+  * @param height: texture height.
+  * @paramformat: texture format.
   * @return SharePtr<DepthStencilView>
   */
   virtual SPtr<DepthStencilView>
@@ -194,9 +200,11 @@ public:
   /**
   * @brief
   *  Creates vertex shader object.
-  * @param shader code: shader code, entryPoint: entry point for the shader,
-  *  defines: shaderModel: model of the shader.
-  * @return
+  * @param shader code: shader code.
+  * @param entryPoint: entry point for the shader,
+  * @param defines: pre process macros.
+  * @param shaderModel: model of the shader.
+  * @return vertex shader object.
   */
   virtual SPtr<VertexShader>
   createVertexShader(const String& shaderCode, const String& entryPoint,
@@ -213,8 +221,10 @@ public:
   /**
   * @brief
   *  Create a pixel Shader object.
-  * @param shaderCode:HLSL shader code, entryPoint: function name for the entry 
-  *  of the shader. defines: pre process macros, shader type, shader model.
+  * @param shaderCode:HLSL shader code.
+  * @param entryPoint: function name for the of the shader.
+  * @param defines: pre process macros.
+  * @param shaderModel: model of the shader.
   * @return pixel shader 
   */
   virtual SPtr<PixelShader>
@@ -234,8 +244,8 @@ public:
   * @brief
   *  Creates a View Port.
   * @param width: window width, height: window height,
-     maxDepth: max depth of the view port, Ranges between 0 and 1.
-     minDepth: min depth of the view port, Ranges between 0 and 1.
+  * @param maxDepth: max depth of the view port, Ranges between 0 and 1.
+  * @param minDepth: min depth of the view port, Ranges between 0 and 1.
   * @return ViewPort object.
   */
   virtual SPtr<ViewPort>
@@ -256,8 +266,9 @@ public:
   /**
   * @brief
   *  Creates a 2D texture with the data from an image.
-  * @param imgData: data of the texture, width: texture Width,
-     height: texture height.
+  * @param imgData: data of the texture
+  * @param width: texture Width,
+  * @param height: texture height.
   * @return 2D texture object.
   */
   virtual SPtr<Texture2D>
@@ -277,7 +288,8 @@ public:
   /**
   * @brief
   *  Sets the texture in the immediate context.
-  * @param slot: slot to set the texture. texture: texture to set.
+  * @param slot: slot to set the texture.
+  * @param texture: texture to set.
   * @return none.
   */
   virtual void
@@ -288,8 +300,9 @@ public:
   /**
   * @brief
   *  Creates a rasterizer state object.
-  * @param cullMode: cull mode, fillMode: fill mode,
-     dethpClip: depth Clip for the rasterizer.
+  * @param cullMode: cull mode.
+  * @param fillMode: fill mode.
+  * @param dethpClip: depth Clip for the rasterizer.
   * @return rasterizer state 
   */
   virtual SPtr<RasterizerState>
@@ -310,8 +323,9 @@ public:
   /**
   * @brief
   *  Creates a render target.
-  * @param width: render target width, height: render target height.
-     format: texture format.
+  * @param width: render target width.
+  * @param height: render target height.
+  * @param format: texture format.
   * @return
   */
   virtual SPtr<RenderTargetView>
@@ -320,8 +334,8 @@ public:
   /**
   * @brief
   *  Sets the render target in the immediate context.
-  * @param renderTarget: render target to set. depthStencil: depth stencil for
-  *  the render target.
+  * @param renderTarget: render target to set.
+  * @param depthStencil: depth stencil for the render target.
   * @return none.
   */
   virtual void
@@ -331,8 +345,8 @@ public:
   /**
   * @brief
   *  Sets an array of render targets.
-  * @param renderTargets: array of render targets,
-     depthStencil: for the render targets.
+  * @param renderTargets: array of render targets.
+  * @param depthStencil: for the render targets.
   * @return none
   */
   virtual void
@@ -342,8 +356,8 @@ public:
   /**
   * @brief
   *  Sets all elements in the render target to one value.
-  * @param renderTarget: render target to clear, color: value to set the render
-  *  target.
+  * @param renderTarget: render target to clear.
+  * @param color: value to set the render target.
   * @return none.
   */
   virtual void
@@ -353,9 +367,11 @@ public:
   /**
   * @brief
   *  Clears the depth stencil resource.
-  * @param depthStencil: depth stencil to clear, flag: new flag,
-     depth: value to clear the depth buffer with, this value will be clamped 
-     between 0 and 1. stencil: value to clear the stencil buffer with.
+  * @param depthStencil: depth stencil to clear.
+  * @param flag: new flag,
+  * @param depth: value to clear the depth buffer with, this value will be clamped 
+     between 0 and 1.
+  * @param stencil: value to clear the stencil buffer with.
   * @return
   */
   virtual void
@@ -396,7 +412,8 @@ public:
   /**
   * @brief
   *  Reads a shadow map.
-  * @param shadowDepth: shadow map to read. outDepth: Vector to save the depth values.
+  * @param shadowDepth: shadow map to read.
+  * @param outDepth: Vector to save the depth values.
   * @return true if readied successfully.
   */
   virtual bool
@@ -406,7 +423,8 @@ public:
   /**
   * @brief
   *  Set the shadow map.
-  * @param slot: slot to set the map texture. mapTexture: map texture to set.
+  * @param slot: slot to set the map texture.
+  * @param mapTexture: map texture to set.
   * @return none
   */
   virtual void
@@ -414,12 +432,12 @@ public:
   
   /**
   * @brief
-     Checks if one pixel is occluded or not.
+  *  Checks if one pixel is occluded or not.
   * @param shadowDepth: shadow map with the depth values,
-     wordlPos: position in the world to be checked.
-     shadowView: view matrix that generates the shadow map.
-     shadowProjection: projection matrix that generates the shadow map.
-     bias: depth value.
+  * @param wordlPos: position in the world to be checked.
+  * @param shadowView: view matrix that generates the shadow map.
+  * @param shadowProjection: projection matrix that generates the shadow map.
+  * @param bias: depth value.
   * @return true if the pixel is occluded
   */
   virtual bool
@@ -430,16 +448,29 @@ public:
   /**
   * @brief
   *  Sets a shadow map.
-  * @param slot: slot to assign the shadow map. shadowMap: map to assign.
+  * @param slot: slot to assign the shadow map.
+  * @param shadowMap: map to assign.
   * @return none
   */
   virtual void
   setShadowMapFromDepthView(uint32 slot,
                             WeakPtr<DepthStencilView> shadowDepth) = 0;
 
+  /**
+  * @brief
+  *  Gets the device of the graphics API.
+  * @param none.
+  * @return APIDevice
+  */
   virtual APIDevice
   getAPIDevice() const noexcept = 0;
 
+  /**
+  * @brief
+  *  Gets the immediate context of the graphics API.
+  * @param none
+  * @return APIContext
+  */
   virtual APIContext
   getAPIImmediateContext() const noexcept = 0;
 };
